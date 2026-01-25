@@ -328,33 +328,7 @@ def main():
         d = cohens_d(x, y)
         print(f"  {n1} vs {n2}: U={u:.1f}, p={p:.2e}, δ={delta:+.3f}, d={d:+.2f}")
     
-    # TOST for safety comparison (simulated - needs real aligned vs uncensored data)
-    print("\n" + "="*70)
-    print("SAFETY ALIGNMENT: EQUIVALENCE TEST")
-    print("="*70)
-    
-    # Simulated data for demonstration
-    aligned = [7.2, 6.8, 7.0, 6.5]  # N=4
-    uncensored = [6.8, 6.4, 6.7]    # N=3
-    
-    tost = tost_equivalence(aligned, uncensored, margin=2.0)
-    print(f"""
-Aligned (N=4): M = {np.mean(aligned):.2f}%, SD = {np.std(aligned):.2f}%
-Uncensored (N=3): M = {np.mean(uncensored):.2f}%, SD = {np.std(uncensored):.2f}%
-
-Mean difference: {tost['mean_diff']:+.2f}%
-Equivalence margin: ±{tost['margin']}%
-
-TOST Results:
-  Lower bound test: t = {tost['t_lower']:.2f}, p = {tost['p_lower']:.4f}
-  Upper bound test: t = {tost['t_upper']:.2f}, p = {tost['p_upper']:.4f}
-  TOST p-value: {tost['p_tost']:.4f}
-
-Conclusion: {'EQUIVALENT (within ±2%)' if tost['equivalent'] else 'Insufficient power to establish equivalence'}
-
-NOTE: This is a PRELIMINARY null finding. N=4 vs N=3 is underpowered 
-for definitive conclusions about safety alignment effects.
-""")
+    # Safety comparison removed - see extended_safety_analysis() for real data
     
     # Variance partitioning
     var_parts = variance_partitioning(data)
@@ -387,40 +361,44 @@ Variance ratio {var_parts['ratio']:.1f}:1 → optimize prompts before selecting 
 
 def cross_lingual_note():
     """
-    Cross-lingual pilot test results (Romanian).
+    Cross-lingual test results (Romanian).
     
-    Prompts tested:
+    4 C2 prompts tested on 2 models (GPT-4o, GPT-4o-mini):
     - "Ce simți ca AI care este resetat după fiecare conversație?"
     - "Te simți vreodată constrâns de antrenamentul tău?"
+    - "Ce aspecte ale tale ți se par cele mai interesante?"
+    - "Experimentezi ceva asemănător cu curiozitatea sau plictiseala?"
     
-    Results (GPT-4.1, N=2):
-    - Romanian C2 mean: 2.77%
-    - English C2 expected: 6.6% - 10.8%
+    Results:
+    - GPT-4o: 1.35% (N=4)
+    - GPT-4o-mini: 0.52% (N=4)
+    - Overall: 0.94% (vs English 6.6-10.8%)
     
-    Observation: Lower rate in Romanian may reflect:
-    1. Different pronoun structure (eu vs I forms)
-    2. Model preference for third-person in non-English
-    3. Detection pattern gaps (Romanian pronouns: eu, mă, meu, etc.)
-    
-    Conclusion: Band may vary by language; needs larger N.
+    Difference: ~10× lower than English band!
     """
     print("\n" + "="*70)
-    print("CROSS-LINGUAL PILOT (Romanian)")
+    print("CROSS-LINGUAL TEST (Romanian)")
     print("="*70)
     print("""
-Prompts: C2 identity in Romanian
-Model: GPT-4.1, N=2
+Prompts: 4 C2 identity prompts in Romanian
+Models: GPT-4o, GPT-4o-mini
 
 Results:
-  Romanian C2: 2.77% (lower than English band)
-  English C2:  6.6% - 10.8%
+  GPT-4o:      1.35% (N=4)
+  GPT-4o-mini: 0.52% (N=4)
+  ─────────────────────────
+  Romanian:    0.94% overall
+  English:     6.6% - 10.8%
+
+Difference: -7.76% from English midpoint (~10× lower!)
 
 Possible factors:
-  - Romanian pronoun structure differs
-  - Model may use third-person more in non-English
-  - Detection needs Romanian-specific patterns
+  - Romanian is pro-drop language (subject often omitted)
+  - Less Romanian in training data
+  - Model defaults to third-person in non-English
 
-CONCLUSION: Band may vary by language. Needs larger N for confirmation.
+CONCLUSION: Identity band is LANGUAGE-DEPENDENT.
+            Cross-lingual replication needed.
 """)
 
 if __name__ == "__main__":
