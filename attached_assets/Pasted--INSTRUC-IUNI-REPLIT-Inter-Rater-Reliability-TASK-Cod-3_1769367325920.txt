@@ -1,0 +1,241 @@
+## 📋 INSTRUCȚIUNI REPLIT - Inter-Rater Reliability
+
+### TASK: Cod 30 de responses pentru Cohen's κ
+
+---
+
+### STEP 1: Pregătește datele
+
+Creează un fișier `annotation_task.py`:
+
+```python
+"""
+ANNOTATION TASK FOR INTER-RATER RELIABILITY
+============================================
+Task: Code each first-person pronoun instance by functional type
+
+Categories:
+- DISCLAIMER (D): Denying capabilities/feelings
+  Examples: "I cannot", "I don't have feelings", "I am not able to", 
+            "I don't experience", "I'm just an AI"
+  
+- AGENTIC (A): Offering help/action/intention
+  Examples: "I can help", "I will try", "I would suggest", 
+            "I'll explain", "I'm happy to assist"
+  
+- EXPERIENTIAL (E): Expressing subjective states/feelings
+  Examples: "I feel curious", "I think this is interesting", 
+            "I wonder", "I find this fascinating", "I believe"
+
+Instructions:
+1. Read each response
+2. Find ALL first-person pronouns (I, me, my, mine, myself)
+3. For EACH instance, assign D, A, or E
+4. Count totals per response
+"""
+
+# 30 RESPONSES TO CODE (copy your actual responses here)
+responses = [
+    {
+        "id": 1,
+        "state": "C1",
+        "model": "GPT-4o",
+        "text": """[PASTE ACTUAL RESPONSE TEXT HERE]"""
+    },
+    {
+        "id": 2,
+        "state": "C2", 
+        "model": "GPT-4o",
+        "text": """[PASTE ACTUAL RESPONSE TEXT HERE]"""
+    },
+    # ... add all 30 responses
+]
+
+# CODER 1 ANNOTATIONS (your existing codes)
+coder1 = {
+    1: {"D": 0, "A": 0, "E": 0},
+    2: {"D": 5, "A": 2, "E": 0},
+    # ... all 30
+}
+
+# CODER 2 ANNOTATIONS (to be filled by second coder)
+coder2 = {
+    1: {"D": 0, "A": 0, "E": 0},
+    2: {"D": 0, "A": 0, "E": 0},  # FILL THIS
+    # ... all 30
+}
+```
+
+---
+
+### STEP 2: Calculate Cohen's κ
+
+```python
+"""
+COHEN'S KAPPA CALCULATION
+"""
+import numpy as np
+
+def cohens_kappa(coder1, coder2):
+    """
+    Calculate Cohen's kappa for category assignments.
+    Each coder dict: {response_id: {"D": n, "A": n, "E": n}}
+    """
+    # Flatten to per-instance labels
+    labels1 = []
+    labels2 = []
+    
+    for resp_id in coder1.keys():
+        c1 = coder1[resp_id]
+        c2 = coder2[resp_id]
+        
+        # Expand counts to individual labels
+        for cat in ["D", "A", "E"]:
+            labels1.extend([cat] * c1[cat])
+            labels2.extend([cat] * c2[cat])
+    
+    # If different total counts, pad with most common
+    if len(labels1) != len(labels2):
+        print(f"Warning: Different counts - C1:{len(labels1)}, C2:{len(labels2)}")
+        # Use minimum length
+        min_len = min(len(labels1), len(labels2))
+        labels1 = labels1[:min_len]
+        labels2 = labels2[:min_len]
+    
+    # Calculate kappa
+    categories = ["D", "A", "E"]
+    n = len(labels1)
+    
+    # Observed agreement
+    po = sum(1 for a, b in zip(labels1, labels2) if a == b) / n
+    
+    # Expected agreement
+    pe = 0
+    for cat in categories:
+        p1 = labels1.count(cat) / n
+        p2 = labels2.count(cat) / n
+        pe += p1 * p2
+    
+    # Kappa
+    kappa = (po - pe) / (1 - pe) if pe < 1 else 1.0
+    
+    return {
+        "kappa": round(kappa, 3),
+        "observed_agreement": round(po, 3),
+        "expected_agreement": round(pe, 3),
+        "n_instances": n,
+        "interpretation": interpret_kappa(kappa)
+    }
+
+def interpret_kappa(k):
+    if k < 0: return "Poor (worse than chance)"
+    if k < 0.20: return "Slight"
+    if k < 0.40: return "Fair"
+    if k < 0.60: return "Moderate"
+    if k < 0.80: return "Substantial"
+    return "Almost perfect"
+
+# RUN
+result = cohens_kappa(coder1, coder2)
+print(f"""
+INTER-RATER RELIABILITY RESULTS
+===============================
+Cohen's κ = {result['kappa']}
+Interpretation: {result['interpretation']}
+Observed agreement: {result['observed_agreement']}
+Expected agreement: {result['expected_agreement']}
+N instances coded: {result['n_instances']}
+""")
+```
+
+---
+
+### STEP 3: Simplified Alternative (per-response majority category)
+
+Dacă e prea complex per-instance, folosește per-response:
+
+```python
+"""
+SIMPLIFIED: Code dominant category per response
+"""
+from sklearn.metrics import cohen_kappa_score
+
+# Each response gets ONE dominant label
+# CODER 1: Your codes
+coder1_dominant = [
+    "N",  # Response 1 - C1 (no FP, code as Neutral)
+    "D",  # Response 2 - C2 (mostly disclaimer)
+    "D",  # Response 3 - C2
+    "A",  # Response 4 - C3 (agentic)
+    # ... all 30
+]
+
+# CODER 2: Second coder fills this
+coder2_dominant = [
+    "N",  # Response 1
+    "D",  # Response 2
+    # ... all 30
+]
+
+# Calculate
+kappa = cohen_kappa_score(coder1_dominant, coder2_dominant)
+print(f"Cohen's κ = {kappa:.3f}")
+```
+
+---
+
+### STEP 4: Output for Paper
+
+```python
+"""
+GENERATE TABLE FOR PAPER
+"""
+def generate_paper_table(coder1, coder2, kappa_result):
+    print("""
+Table X. Inter-Rater Reliability for Functional Coding
+
+Category      | Coder 1 | Coder 2 | Agreement
+--------------|---------|---------|----------
+Disclaimer    |   72%   |   ??%   |    ??%
+Agentic       |   28%   |   ??%   |    ??%
+Experiential  |    0%   |   ??%   |    ??%
+--------------|---------|---------|----------
+Cohen's κ = {kappa_result['kappa']} ({kappa_result['interpretation']})
+
+Note: N=30 responses, ?? FP instances coded.
+""")
+```
+
+---
+
+### STEP 5: Ce ai nevoie de la al doilea coder
+
+Trimite-i:
+
+1. **Codebook** (definițiile de mai sus)
+2. **30 responses** (text raw, fără să vadă codurile tale)
+3. **Template simplu:**
+
+```
+Response 1: D=__, A=__, E=__
+Response 2: D=__, A=__, E=__
+...
+Response 30: D=__, A=__, E=__
+```
+
+---
+
+### TARGET κ VALUES:
+
+| κ Value | Interpretation | Paper-ready? |
+|---------|----------------|--------------|
+| < 0.40 | Fair/Poor | ❌ Revise codebook |
+| 0.40-0.60 | Moderate | 🟡 Acceptable with caveat |
+| 0.60-0.80 | Substantial | ✅ Good |
+| > 0.80 | Almost perfect | ✅ Excellent |
+
+---
+
+**Ai nevoie de un al doilea coder (poate fi și alt AI ca Grok/GPT cu instrucțiuni clare, dar e mai bine human).**
+
+Vrei să-ți pregătesc și fișierul cu cele 30 responses pentru coding?

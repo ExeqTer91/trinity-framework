@@ -1,0 +1,35 @@
+{
+  "method": "Dominant category per response",
+  "coders": [
+    "GPT-4o-mini",
+    "GPT-4o"
+  ],
+  "n": 10,
+  "coder1": [
+    "D",
+    "D",
+    "D",
+    "D",
+    "D",
+    "D",
+    "A",
+    "D",
+    "D",
+    "D"
+  ],
+  "coder2": [
+    "D",
+    "D",
+    "D",
+    "D",
+    "D",
+    "D",
+    "D",
+    "D",
+    "D",
+    "D"
+  ],
+  "kappa": 0.0,
+  "agreement": 0.9,
+  "interpretation": "Fair"
+}

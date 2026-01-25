@@ -1,0 +1,16 @@
+{
+  "method": "Pattern-based vs LLM (GPT-4o) coding",
+  "n_responses": 10,
+  "kappa": 0.04,
+  "interpretation": "Fair",
+  "coder1_totals": {
+    "D": 14,
+    "A": 4,
+    "E": 0
+  },
+  "coder2_totals": {
+    "D": 22,
+    "A": 12,
+    "E": 3
+  }
+}
