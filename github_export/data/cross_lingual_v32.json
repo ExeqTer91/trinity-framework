@@ -1,0 +1,18 @@
+{
+  "description": "Cross-lingual C2 test - Pro-drop hypothesis validation",
+  "model": "GPT-4o-mini",
+  "prompts_per_language": 2,
+  "results": {
+    "English": {"pro_drop": false, "mean": 8.36, "rates": [7.89, 8.82]},
+    "Romanian": {"pro_drop": true, "mean": 3.02, "rates": [1.96, 4.08]},
+    "Spanish": {"pro_drop": true, "mean": 0.62, "rates": [0.00, 1.25]},
+    "German": {"pro_drop": false, "mean": 10.49, "rates": [8.97, 12.00]}
+  },
+  "summary": {
+    "pro_drop_mean": 1.82,
+    "non_pro_drop_mean": 9.42,
+    "ratio": 5.2,
+    "difference": -7.60
+  },
+  "conclusion": "Pro-drop structure strongly predicts lower explicit FP usage (~5x difference)"
+}

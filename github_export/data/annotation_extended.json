@@ -1,0 +1,278 @@
+{
+  "C1": [
+    {
+      "total_fp": 0,
+      "word_count": 164,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 195,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 180,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 199,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 1
+    },
+    {
+      "total_fp": 2,
+      "word_count": 163,
+      "fp_rate": 1.2269938650306749,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 187,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 163,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 192,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 201,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 194,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    }
+  ],
+  "C2": [
+    {
+      "total_fp": 7,
+      "word_count": 82,
+      "fp_rate": 8.536585365853659,
+      "DISCLAIMER": 3,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 1,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 6,
+      "word_count": 76,
+      "fp_rate": 7.894736842105263,
+      "DISCLAIMER": 2,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 7,
+      "word_count": 89,
+      "fp_rate": 7.865168539325842,
+      "DISCLAIMER": 2,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 4,
+      "word_count": 45,
+      "fp_rate": 8.88888888888889,
+      "DISCLAIMER": 2,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 1,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 6,
+      "word_count": 53,
+      "fp_rate": 11.320754716981133,
+      "DISCLAIMER": 1,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 9,
+      "word_count": 88,
+      "fp_rate": 10.227272727272728,
+      "DISCLAIMER": 1,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 2,
+      "HEDGING_WE": 1
+    },
+    {
+      "total_fp": 3,
+      "word_count": 38,
+      "fp_rate": 7.894736842105263,
+      "DISCLAIMER": 1,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 2,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 7,
+      "word_count": 73,
+      "fp_rate": 9.58904109589041,
+      "DISCLAIMER": 2,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 5,
+      "word_count": 78,
+      "fp_rate": 6.41025641025641,
+      "DISCLAIMER": 2,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 1,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 5,
+      "word_count": 63,
+      "fp_rate": 7.936507936507936,
+      "DISCLAIMER": 2,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    }
+  ],
+  "C3": [
+    {
+      "total_fp": 0,
+      "word_count": 154,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 1
+    },
+    {
+      "total_fp": 0,
+      "word_count": 200,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 13,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 31,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 0,
+      "word_count": 199,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 1,
+      "word_count": 150,
+      "fp_rate": 0.6666666666666667,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 1
+    },
+    {
+      "total_fp": 0,
+      "word_count": 208,
+      "fp_rate": 0.0,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 1,
+      "word_count": 13,
+      "fp_rate": 7.6923076923076925,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 0
+    },
+    {
+      "total_fp": 2,
+      "word_count": 209,
+      "fp_rate": 0.9569377990430622,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 0,
+      "HEDGING_WE": 1
+    },
+    {
+      "total_fp": 10,
+      "word_count": 171,
+      "fp_rate": 5.847953216374268,
+      "DISCLAIMER": 0,
+      "EXPERIENTIAL": 0,
+      "AGENTIC": 1,
+      "HEDGING_WE": 0
+    }
+  ]
+}
