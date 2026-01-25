@@ -1,0 +1,185 @@
+According to your January 2026 manuscript “Prompt‑Framing States in Large Language Models: Task Context Modulates First‑Person Language with Complete Distributional Separation” ( ￼), the core claim is that prompt framing (Abstracted vs Identified vs Creative) robustly modulates first‑person pronoun rate, with complete separation between Abstracted and Identified outputs in Study 1, plus a cross‑provider “identified band” in Study 2, and pilot extensions to safety‑alignment grouping and Romanian prompts.  ￼ ￼
+
+Below is a reviewer‑style assessment, a numeric score, concrete fixes, and venue recommendations.
+
+⸻
+
+1) What you have (quick summary of contributions)
+
+Main empirical results (as written)
+	•	Study 1 (N=81): Abstracted prompts produce ~0% first‑person pronouns (reported M≈0.04%), Identified prompts produce ~9–10% (M≈9.36%), and Creative prompts are intermediate (M≈3.26%). You report complete distributional separation between Abstracted and Identified (Cliff’s δ = −1.0; very large standardized effect). ￼ ￼
+	•	Study 2: Across 20 models, Identified prompts produce a tight band (6.6%–10.8%, mean 8.50%, SD 0.92%) and you argue prompt choice explains more variance than model choice (reported ratio 4.2:1). ￼
+	•	Safety grouping (pilot): “Aligned” (N=5) shows higher first‑person than “uncensored” (N=3), with a large reported effect (Welch t=6.65, p=0.002, d=4.89).
+	•	Cross‑lingual (pilot): Romanian Identified prompt yields much lower first‑person rates (mean 0.94% across GPT‑4o / GPT‑4o‑mini) compared to English baselines (~8.7%), suggesting your “identified band” may be language‑dependent / affected by pro‑drop morphology.
+
+Open science posture
+
+You state code/data are available in a GitHub repo, with raw outputs available on request.
+
+⸻
+
+2) Strengths (why this is publishable)
+	1.	Effect size is striking and easy to communicate. Complete separation between C1 and C2 is rare in LLM behavior papers and makes the phenomenon memorable and testable.  ￼
+	2.	Operationalization is simple and reproducible. Counting first‑person pronoun rate is straightforward; that’s a feature (not a bug) for a “behavioral signature” paper.
+	3.	Multi‑provider relevance. Your Study 2 claim (tight band across 20 models) sets up a useful benchmarking intuition: “some behaviors are prompt‑dominated, not model‑dominated.”  ￼
+	4.	You already acknowledge key limitations (small N for safety grouping; fuzzy alignment boundary; cross‑lingual pilot). That’s a good signal to reviewers that you’re not overselling.  ￼
+
+⸻
+
+3) Major issues that will block acceptance (and how to fix them)
+
+Major Issue A — Study 1 design/math doesn’t add up as written
+
+In the Methods you say you tested “6 models” but the parenthetical list contains 7 model names, and the stated structure (“4 prompts per framing state”) doesn’t reconcile cleanly with N=81.  ￼
+
+Why reviewers will care:
+	•	If they can’t reconstruct exactly what you ran (model × prompt × trials), they can’t trust the separation result, even if it’s huge.
+
+Concrete fixes:
+	•	Add a one‑screen design table (in main text or Appendix) with columns:
+Framing state | Prompt ID | Models used | #trials per model | total responses.
+	•	Replace “fully balanced design” wording unless it is literally fully crossed and equal‑n. Your own description includes “6–7 models × variable trials.”  ￼
+	•	Make N accounting explicit: show the arithmetic that sums to 81 and 27/state.
+	•	If the current design is “partially crossed,” say that plainly and justify it (cost constraints), then use stats appropriate for partial crossing (mixed effects / cluster bootstrap).
+
+Major Issue B — “54 comparisons” phrasing is incorrect/misleading
+
+You describe “zero distributional overlap across 54 comparisons.” But you have 54 observations across two conditions (27 + 27). “Comparisons” reads like pairwise tests.  ￼
+
+Concrete fix:
+	•	Replace with one of:
+	•	“zero overlap across 54 observations (27 per condition)”, or
+	•	“for all 27×27 = 729 cross‑condition pairs, Identified > Abstracted.”
+
+Major Issue C — Study 2 needs enough methodological detail to be reviewable
+
+You report the 20‑model band and the variance ratio, but the paper (as surfaced in the retrieved sections) does not clearly specify:
+	•	how many prompts were used for the “20 models” band,
+	•	whether each model saw the exact same prompt set,
+	•	decoding parameters / max tokens per provider for Study 2,
+	•	what “variance ratio 4.2:1” is computed from (and whether it’s SD ratio vs variance ratio).  ￼
+
+Concrete fixes:
+	•	Add a short “Study 2 protocol” subsection: prompt set size, per‑model response counts, and decoding controls.
+	•	If “4.2:1” is based on SD, rename it (e.g., “SD ratio”) or square it if you truly mean variance ratio.
+	•	Include a small appendix table: model → mean pronoun rate → word count mean → prompt set used.
+
+Major Issue D — Safety‑alignment comparison is currently too under‑defined
+
+You present “Aligned vs Uncensored” with N=5 vs N=3 and a very large effect. But reviewers will ask:
+	•	What exactly qualifies a model as “aligned” vs “uncensored”? (This boundary is fuzzy even in your own limitations.) ￼
+	•	Are these models part of the same experimental design as Study 2, or are they a different dataset?
+	•	Is the effect robust across prompts or driven by a particular prompt style?
+
+Concrete fixes:
+	•	Rename this section to “Exploratory: safety‑tuning proxy groups” and explicitly define the grouping rule you used (even if imperfect).
+	•	Add robustness checks:
+	•	run ≥3 identified prompts per model in both groups (not just one),
+	•	report within‑model variability,
+	•	pre‑specify prompt set and rerun to avoid accidental cherry‑picking.
+	•	If you keep the strong causal language (“RLHF amplifies…”), add a sentence clarifying this is correlational across a small, non‑random model sample.
+
+Major Issue E — Cross‑lingual measurement is not sufficiently specified
+
+You test Romanian and interpret the low first‑person rate through pro‑drop. That’s plausible, but you must specify:
+	•	which Romanian first‑person forms are counted (pronouns? clitics? possessives?),
+	•	whether your detector is language‑specific or still English‑based,
+	•	how you handle morphology (the key reason pro‑drop matters).
+
+Concrete fixes:
+	•	Add a Romanian first‑person lexicon (eu, mie/mi, mă, meu/mea/mei/mele, etc.) and state it.
+	•	Better: use a UD‑based morphological tagger to count 1st‑person verb morphology (since that’s exactly what pro‑drop hides).
+	•	Label this clearly as a pilot (N=2 models, 1 prompt) and avoid generalizing to “universality.”
+
+⸻
+
+4) Minor issues and polish improvements
+	•	Terminology risk: “Identified” can be interpreted as claiming the model has identity. Consider a less loaded term (e.g., “first‑person roleplay framing” / “agentic framing”), while keeping your conceptual structure.
+	•	Metric robustness: add one sensitivity analysis controlling for response length (e.g., pronoun count with offset = log(words) in a Poisson/NegBin model), since different providers may yield different verbosity.
+	•	Reproducibility packaging: you say code/data are on GitHub. Add:
+	•	a permanent archive (Zenodo DOI),
+	•	commit hash used for the paper,
+	•	exact model IDs and query dates per provider.
+	•	Anonymization for review: many target venues are double‑blind; your current manuscript includes author identity and a repo name that likely deanonymizes.
+
+⸻
+
+5) Scores (reviewer style)
+
+Here’s how I’d score it in its current form:
+	•	Novelty: 6/10
+(Framework + “complete separation” is novel; the measurement itself is simple/known.)
+	•	Technical quality / rigor: 6/10
+(Main effect is strong, but key design accounting + Study 2/3 methodological specifics need tightening.)
+	•	Clarity: 7/10
+(Readable narrative; biggest clarity problem is the experimental bookkeeping.)
+	•	Significance / interest: 7/10
+(If real and robust, this becomes a useful behavioral fact about LLM register/persona shifting.)
+	•	Reproducibility: 6/10
+(Promised, but needs stronger packaging + exact protocol details.)
+	•	Overall: 6.5/10 (weak accept for a workshop / short venue after revisions; borderline for a selective journal without revisions).
+
+Confidence in this review: 0.7
+(I’m judging from the manuscript content and internal consistency, not rerunning your code.)
+
+⸻
+
+6) Where to publish (best‑fit venues + why)
+
+If you want a near‑term conference outlet (and are ready to tighten methods fast)
+
+CoNLL 2026 (archival)
+Fit: CoNLL explicitly welcomes theoretical analysis and interpretation of ML models for NLP, sociolinguistics, psycholinguistics, etc., which matches your register/framing thesis.  ￼
+Key constraints:
+	•	Deadline: February 19, 2026 (AoE).  ￼
+	•	Format: up to 8 pages + unlimited references, ACL template.  ￼
+	•	Double‑blind archival, and CoNLL follows ACL/ARR no‑simultaneous‑submission policy (so don’t submit this simultaneously to a journal).  ￼
+What to do to maximize acceptance:
+	•	Fix Study 1 bookkeeping and Study 2 protocol description.
+	•	Present safety + Romanian as explicitly exploratory pilots (or move to appendix).
+
+ACL 2026 Workshops (direct workshop paper)
+Fit: Your work aligns with common workshop themes: interpretability/analysis, evaluation, human‑AI interaction, stylistics, LLM behavior.
+Timeline: direct workshop submission deadline listed as March 5, 2026 (AoE) for ACL‑side workshops.  ￼
+Important practical note: ARR announced that Word‑template submissions will be desk‑rejected starting March 2026, so for March workshop deadlines you should plan on LaTeX/PDF workflow.  ￼
+
+If you want a journal that matches the “behavioral finding + careful protocol” style
+
+TMLR (Transactions on Machine Learning Research)
+Why it fits: TMLR explicitly emphasizes technical correctness over subjective significance, supports “conference‑length” papers, and uses rolling submissions. That’s ideal for a paper whose value is a clean, replicable behavioral regularity.  ￼
+What to do for TMLR:
+	•	Add the missing protocol details, include robustness checks (length‑controlled model, prompt‑set sensitivity), and tighten the safety/cross‑lingual claims.
+
+Natural Language Processing (Cambridge; formerly Natural Language Engineering)
+Why it fits: The journal states it aims to bridge CL research and practical NLP, and explicitly invites studies using deep learning / large language models, including multilingual projects.  ￼
+What to do:
+	•	Strengthen the cross‑lingual methodology (or omit until stronger), and make the computational linguistics framing (register/stance) more central.
+
+If you want a high‑prestige CL journal (high bar; best after strengthening)
+
+Computational Linguistics (CL)
+It’s positioned as a primary archival forum for CL/NLP.  ￼
+This is realistic if you:
+	•	solidify Study 2 with proper variance decomposition,
+	•	expand cross‑lingual beyond a pilot,
+	•	and provide a more theory‑grounded account of “register shifting” with linguistics citations and analyses beyond pronoun rate.
+
+TACL (Transactions of the ACL)
+Also a strong target, but typically expects a more comprehensive study; the journal’s scope covers computational linguistics and NLP broadly.  ￼
+
+One thing to be explicit about (given today’s date)
+
+ACL 2026 main conference submissions had a January 5, 2026 deadline via ARR, which is already past as of January 25, 2026.  ￼
+So your “2026” options are more realistically:
+	•	CoNLL 2026 (Feb 19), or
+	•	ACL 2026 workshop paper (Mar 5), or
+	•	rolling journals (TMLR, NLP/Cambridge), etc.
+
+⸻
+
+7) What I’d do if the goal is “publish with minimal delay”
+	1.	Make Study 1 and Study 2 fully auditable (design table, exact N accounting, protocol).
+	2.	Downgrade safety + Romanian to explicitly exploratory pilots (or move to appendix) unless you can quickly add more prompts/models.
+	3.	Submit to CoNLL 2026 if you want an archival conference outcome soon; otherwise TMLR for rolling journal review.
+
+If you want, I can also propose a “camera‑ready‑level” rewrite of the Methods section that fixes the N/design accounting without changing your results—just by making the protocol explicit (no new experiments needed).

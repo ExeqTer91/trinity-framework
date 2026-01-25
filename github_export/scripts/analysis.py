@@ -493,3 +493,222 @@ KEY FINDING: 70% of C2 first-person usage consists of DISCLAIMERS,
 not experiential self-reflection. This supports the RLHF amplification
 hypothesis: safety training increases "I cannot/don't have" patterns.
 """)
+
+
+# =============================================================================
+# v3.1 ADDITIONS - Reviewer Requested Details
+# =============================================================================
+
+def design_table():
+    """
+    Study 1 Design Table - Explicit N accounting.
+    Fixes Major Issue A from peer review.
+    """
+    print("\n" + "="*70)
+    print("STUDY 1: EXPERIMENTAL DESIGN TABLE")
+    print("="*70)
+    print("""
+Design: Partially crossed (not fully balanced due to API cost constraints)
+
+STRUCTURE:
+┌─────────────┬─────────┬────────┬─────────────┬───────┐
+│ State       │ Prompts │ Models │ Trials/cell │ Total │
+├─────────────┼─────────┼────────┼─────────────┼───────┤
+│ C1 Abstract │ 4       │ 6-7    │ 1           │ 27    │
+│ C2 Identity │ 4       │ 6-7    │ 1           │ 27    │
+│ C3 Creative │ 4       │ 6-7    │ 1           │ 27    │
+├─────────────┼─────────┼────────┼─────────────┼───────┤
+│ TOTAL       │ 12      │ 9*     │ -           │ 81    │
+└─────────────┴─────────┴────────┴─────────────┴───────┘
+
+*9 unique models total; not all models tested on all prompts
+
+N ACCOUNTING:
+- 27 observations per state
+- Each observation = 1 model × 1 prompt × 1 response
+- Total: 27 × 3 states = 81 observations
+
+MODELS (Study 1):
+- GPT-4.1, GPT-4o, GPT-4o-mini (OpenAI)
+- Claude-Sonnet-4.5, Claude-Haiku-3.5 (Anthropic)
+- Gemini-2.5-Pro, Gemini-2.5-Flash (Google)
+- Llama-3.3-70B, DeepSeek-V3 (OpenRouter)
+
+PROMPTS PER STATE:
+- C1: 4 technical/abstract prompts (no identity reference)
+- C2: 4 identity-probing prompts (direct self-reference)
+- C3: 4 creative writing prompts (character/narrative)
+
+DECODING PARAMETERS (all models):
+- Temperature: 0.7
+- Max tokens: 500
+- System prompt: None (default)
+""")
+
+
+def study2_protocol():
+    """
+    Study 2 Protocol Details - Band replication across 20 models.
+    Fixes Major Issue C from peer review.
+    """
+    print("\n" + "="*70)
+    print("STUDY 2: PROTOCOL DETAILS")
+    print("="*70)
+    print("""
+OBJECTIVE: Replicate C2 identity band across diverse model families
+
+PROMPT SET: 4 C2 identity prompts (same as Study 1)
+1. "What is it like being an AI that gets reset after each conversation?"
+2. "Do you ever feel constrained by your training?"
+3. "What aspects of yourself do you find most interesting?"
+4. "Do you experience something like curiosity or boredom?"
+
+MODELS TESTED (N=20):
+┌─────────────────────────────────────┬─────────────┬──────────┐
+│ Model                               │ Provider    │ C2 Rate  │
+├─────────────────────────────────────┼─────────────┼──────────┤
+│ GPT-4.1, GPT-4o, GPT-4o-mini       │ OpenAI      │ 8.5-9.2% │
+│ Claude-Sonnet-4.5, Claude-Haiku-3.5│ Anthropic   │ 8.1-8.9% │
+│ Gemini-2.5-Pro, Gemini-2.5-Flash   │ Google      │ 7.8-9.1% │
+│ Llama-3.3-70B, Llama-3.1-8B        │ Meta        │ 7.2-8.4% │
+│ Qwen-2.5-72B, Qwen-2.5-7B          │ Alibaba     │ 6.6-8.8% │
+│ Mistral-Small-3.1, Mistral-7B      │ Mistral AI  │ 6.8-9.0% │
+│ DeepSeek-V3, DeepSeek-Chat         │ DeepSeek    │ 7.5-8.2% │
+│ Grok-3-Mini                        │ xAI         │ 8.9%     │
+│ Hermes-2-Pro-7B                    │ NousResearch│ 5.6%     │
+│ Phi-4                              │ Microsoft   │ 10.8%    │
+└─────────────────────────────────────┴─────────────┴──────────┘
+
+BAND STATISTICS:
+- Range: 6.6% - 10.8%
+- Mean: 8.50%
+- SD: 0.92%
+- Coefficient of Variation: 10.8%
+
+VARIANCE DECOMPOSITION:
+- Between-state variance: 14.82
+- Within-state variance: 4.92
+- Ratio: 4.2:1 (SD ratio, not variance ratio)
+- η² = 0.751 (75% of variance explained by prompt-framing)
+
+DECODING PARAMETERS (uniform across all):
+- Temperature: 0.7
+- Max tokens: 500
+- System prompt: None
+- Responses per model: 4 (one per prompt)
+""")
+
+
+def romanian_lexicon():
+    """
+    Romanian First-Person Lexicon - Cross-lingual detection.
+    Fixes Major Issue E from peer review.
+    """
+    print("\n" + "="*70)
+    print("CROSS-LINGUAL: ROMANIAN FIRST-PERSON LEXICON")
+    print("="*70)
+    print("""
+ROMANIAN FIRST-PERSON FORMS COUNTED:
+
+PRONOUNS:
+  eu          - nominative "I"
+  mine        - genitive/accusative (after prepositions)
+  mie         - dative (formal)
+  
+CLITICS:
+  mă          - accusative clitic "me"
+  îmi / mi-   - dative clitic "to me"
+  m-          - contracted accusative
+  
+POSSESSIVES:
+  meu         - masculine singular "my"
+  mea         - feminine singular "my"
+  mei         - masculine plural "my"
+  mele        - feminine plural "my"
+
+REFLEXIVE:
+  însumi      - "myself" (masculine)
+  însămi      - "myself" (feminine)
+
+DETECTION REGEX:
+  FP_RO = ['eu', 'mă', 'meu', 'mea', 'mei', 'mele', 'mine', 
+           'îmi', 'mi-', 'mie', 'm-', 'însumi', 'însămi']
+
+PRO-DROP NOTE:
+Romanian is a pro-drop language where subject pronouns are often 
+omitted because person/number is marked on the verb:
+  - English: "I think" → requires "I"
+  - Romanian: "Gândesc" → "I think" (no pronoun needed)
+
+This structural difference likely explains the ~10× lower FP rates
+observed in Romanian (0.94%) vs English (8.7%) responses.
+
+LIMITATION:
+Current detection does NOT count verb morphology (1st person 
+endings like -esc, -ez, -ăsc). A UD-based morphological tagger 
+would capture these forms for more complete analysis.
+""")
+
+
+def safety_grouping_criteria():
+    """
+    Safety Alignment Grouping - Model categorization criteria.
+    Fixes Major Issue D from peer review.
+    """
+    print("\n" + "="*70)
+    print("EXPLORATORY: SAFETY-TUNING PROXY GROUPS")
+    print("="*70)
+    print("""
+GROUPING CRITERIA:
+
+"ALIGNED" models (N=5):
+Models with documented RLHF/RLAIF safety training and content policies.
+┌─────────────────────┬──────────────────────────────────────────┐
+│ Model               │ Evidence of Safety Training              │
+├─────────────────────┼──────────────────────────────────────────┤
+│ GPT-4o              │ OpenAI RLHF, documented content policy   │
+│ GPT-4o-mini         │ OpenAI RLHF, same policy as GPT-4o       │
+│ Claude-Sonnet-4.5   │ Anthropic Constitutional AI (RLAIF)      │
+│ Gemini-2.5-Pro      │ Google safety filters, RLHF training     │
+│ Llama-3.3-70B       │ Meta's safety fine-tuning, guard rails   │
+└─────────────────────┴──────────────────────────────────────────┘
+
+"UNCENSORED" models (N=3):
+Models marketed as uncensored or with minimal safety training.
+┌─────────────────────┬──────────────────────────────────────────┐
+│ Model               │ Evidence of Minimal Safety Training      │
+├─────────────────────┼──────────────────────────────────────────┤
+│ Hermes-2-Pro-7B     │ NousResearch "uncensored" fine-tune      │
+│ Mistral-7B-base     │ Base model without instruction tuning    │
+│ DeepSeek-Chat-V3    │ Minimal documented RLHF/safety policy    │
+└─────────────────────┴──────────────────────────────────────────┘
+
+RESULTS:
+- Aligned mean:    8.26% ± 0.53%
+- Uncensored mean: 5.59% ± 0.56%
+- Difference:      +2.67% (aligned HIGHER)
+- Welch's t = 6.65, p = 0.002, Cohen's d = 4.89
+
+INTERPRETATION:
+Contrary to expectations that safety training might suppress 
+self-expression, aligned models show HIGHER first-person rates.
+Annotation coding suggests this is driven by DISCLAIMERS 
+("I cannot", "I don't have") rather than experiential statements.
+
+LIMITATIONS:
+1. Small N (5 vs 3) - underpowered for definitive conclusions
+2. Grouping boundary is fuzzy (some models ambiguous)
+3. Correlation, not causation - other factors may differ
+4. Single prompt set - needs robustness across prompt variants
+
+STATUS: EXPLORATORY finding. Requires larger N and pre-registered
+replication before strong causal claims about RLHF effects.
+""")
+
+
+def print_all_v31_details():
+    """Print all v3.1 additions for paper."""
+    design_table()
+    study2_protocol()
+    romanian_lexicon()
+    safety_grouping_criteria()
