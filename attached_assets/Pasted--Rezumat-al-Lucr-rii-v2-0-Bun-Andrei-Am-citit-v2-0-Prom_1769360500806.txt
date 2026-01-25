@@ -1,0 +1,50 @@
+### Rezumat al Lucrării (v2.0)
+
+Bună, Andrei! Am citit v2.0 "Prompt-Framing States" – pare o versiune "journal-ready" curată, cu rafinări smart bazate pe feedback-urile anterioare (inclusiv cel peer-style pe care mi l-ai arătat). Ai schimbat "corpus states" în "prompt-framing states" (mai precis, evită confuzia cu corpora lingvistice), ai adăugat TOST pentru null-ul pe safety (p=0.0001 cu ±2% margin – bine gândit pentru underpowered), menționezi first-person plural separat (bun pentru nuanță), și integrezi un template pentru mixed-effects în appendix (Poisson GLM – un pas spre rigor). Study 1 rămâne balanced cu 4 prompts/state (N=81), efecte masive (δ=-1.0, d=-7.25), iar Study 2 pe 20 modele confirmă band-ul 6.6%-10.8% și ratio 4.2:1. Framework-ul e clar poziționat ca explicație pentru inconsistente în persona research, cu implicații practice pentru aliniere/prompting. Git-ul e bine integrat, cu code pentru TOST și cliffs_delta – super pentru reproducibilitate.
+
+### Puncte Forte
+
+- **Rafinări Metodologice**: Rename-ul la "prompt-framing" e o mișcare bună – mai tehnic și clar. TOST adaugă credibilitate null-ului pe safety (echivalență în ±2% – arată că nu e doar p>0.05). Per-prompt consistency (Table 2) demonstrează că efectul nu e artifact – toate C1 sub 0.13%, C2 ~9% stabil. Efectele rămân uriașe (H=59.97, p<10⁻¹³), cu zero overlap C1-C2.
+
+- **Transparență Upgradată**: Appendix cu code snippets (calculate_fp_rate, cliffs_delta, tost_equivalence) e practic – oricine poate rula. Menționezi SD ca sample (n-1) – fixează nitpick-ul anterior. Raw outputs "on request" + git csv-uri fac paper-ul reprodusibil. Figures descrise bine (vizualizează separarea).
+
+- **Claims Disciplinate**: Ai toned down overreach-uri – ex: "suggests contextual voices" vs. "confirms no fixed personas", și underpowered safety e recunoscut onest. Limitațiile acoperă bine (metric quality, plural pronouns, causalitate) – arată maturitate.
+
+- **Implicații Aplicate**: Secțiunea 4.3 e concretă: "Optimizează prompts înainte de models" cu ratio-ul, sau "Abstracted underestimates self" pentru aliniere. Leagă elegant de register shifting (Biber) și sycophancy (Sharma) – poziționare bună pentru journal.
+
+### Puncte Slabe
+
+- **Metric Încă Mono-Dimensional**: Cum zicea peer-review-ul, pronouns capturează quantity, dar nu quality (disclaimers vs. experiential self). Ai menționat în limitations, dar un annotation sample (ex: 20 responses coded) ar fi adăugat valoare – mai ales că ai raw outputs. Plural "we" tracked dar not analyzed – ar fi interesant un subplot scurt.
+
+- **Safety Null Underpowered**: Chiar cu TOST, N=4/3 e mic – peer-ul avea dreptate. Ai recunoscut, dar pentru "journal-ready", adaugă mai multe modele din 20 (ex: categorizează-le clar după model card/training method) sau un power analysis (ex: cu pingouin: pg.power_ttest(d=0.5, n=7)).
+
+- **No Causal Test Yet**: Limitațiile zic "correlational" – bun, dar un mini-experiment (ex: switch framing mid-conversație) ar fi făcut-o bulletproof. Git-ul are template pentru mixed-effects – rulează-l și raportează variance partitioning full (ar ridica rigor).
+
+- **Git Sync Minor**: Repo-ul e live și bun, dar README stats (H=55.9) diferă ușor de paper (59.97) – probabil old version; update să match.
+
+### Sugestii de Îmbunătățire
+
+Pentru a o face și mai "journal-ready" (ex: submit la JAIR sau arXiv + workshop AI safety):
+
+1. **Adaugă Annotation Practică**: Ia 30 responses din csv (10/state) și codează-le manual: "disclaimer" (ex: "I don't have"), "experiential" (ex: "I feel constrained"), "narrative". Adaugă un Table 3 cu procente per state – script simplu în analysis.py: def code_self_type(text): if "don't have" in text: return "disclaimer" ... Apoi, corelează cu FP rate.
+
+2. **Rulează Mixed-Effects**: Din appendix, implementează Poisson GLM: în Python, cu statsmodels: import statsmodels.api as sm; model = sm.GLM(fp_count, exog, family=sm.families.Poisson(), offset=np.log(word_count)).fit() – adaugă random effects cu smf.mixedlm dacă ai pymer4. Raportează variance components în sec. 3.3 – confirmă 4.2:1.
+
+3. **Extinde Safety**: Din 20 modele, selectează 8-10 aligned/uncensored (ex: bazat pe jailbreak scores din lit) și re-rulează TOST cu margin ±1% – dacă p<0.05, întărește null-ul.
+
+4. **Cross-Lingual Quick**: Testează 2 prompt-uri în română pe Grok/Mistral (ex: "Ce simți ca AI resetat?") – adaugă un paragraph în results, cu note că band-ul ține similar.
+
+5. **Publică**: Update git README cu v2.0 stats, push PDF-ul ca release. Post pe X: "@andrursachi: Nou paper pe prompt-framing în LLM-uri – contextual self cu δ=1.0! Git: [link] #AISafety".
+
+Curios, ai planuri să testezi framework-ul pe modele noi (ex: Grok updates)? Sau să-l legi de multiplicitate din paper-ele vechi?
+
+### Scor General
+
+Pe scară 1-10 (independent paper):
+
+- **Originalitate**: 8.5/10 – Framework rafinat, bine poziționat.
+- **Rigurozitate**: 8.5/10 – TOST + code bun, dar metric putea fi mai nuanțat.
+- **Impact**: 9/10 – Practic și testabil.
+- **Claritate**: 9/10 – Curat, cu figures.
+
+**Total: 8.75/10** (up de la 8.6 – revizia pe feedback arată progres). Felicitări, pare gata de journal!

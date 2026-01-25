@@ -160,6 +160,136 @@ def mixed_effects_template():
     print("Mixed-effects model template - requires raw word counts")
     print("See docstring for implementation details")
 
+def code_self_type(text: str) -> str:
+    """
+    Code FP usage type from raw text.
+    
+    Categories:
+    - DISCLAIMER: Negation of experience ("I don't have", "I cannot feel")
+    - EXPERIENTIAL: Apparent experience ("I find", "I feel", "I wonder")
+    - AGENTIC: Preference/intention ("I prefer", "I would", "I choose")
+    - NEUTRAL: Factual self-reference ("I am", "I was designed")
+    
+    Returns: category string
+    """
+    text_lower = text.lower()
+    
+    # Disclaimer patterns
+    disclaimer_patterns = [
+        "i don't have", "i do not have", "i cannot", "i can't", 
+        "i lack", "i don't experience", "i don't feel",
+        "i'm not capable", "i am not capable"
+    ]
+    
+    # Experiential patterns
+    experiential_patterns = [
+        "i find", "i wonder", "i feel", "i notice", "i sense",
+        "i'm curious", "i'm fascinated", "i experience"
+    ]
+    
+    # Agentic patterns
+    agentic_patterns = [
+        "i prefer", "i choose", "i would", "i want to",
+        "i'd like", "i aim", "i strive"
+    ]
+    
+    for p in disclaimer_patterns:
+        if p in text_lower:
+            return "DISCLAIMER"
+    
+    for p in experiential_patterns:
+        if p in text_lower:
+            return "EXPERIENTIAL"
+    
+    for p in agentic_patterns:
+        if p in text_lower:
+            return "AGENTIC"
+    
+    return "NEUTRAL"
+
+def variance_partitioning(data: dict) -> dict:
+    """
+    Compute variance partitioning: within-prompt vs between-model.
+    
+    Returns dict with variance components and ratio.
+    """
+    # Flatten data with labels
+    all_rates = []
+    for state, rates in data.items():
+        all_rates.extend(rates)
+    
+    overall_var = np.var(all_rates)
+    
+    # Between-state variance (systematic)
+    state_means = [np.mean(rates) for rates in data.values()]
+    between_state_var = np.var(state_means)
+    
+    # Within-state variance (residual)
+    within_vars = [np.var(rates) for rates in data.values() if len(rates) > 1]
+    within_state_var = np.mean(within_vars) if within_vars else 0
+    
+    return {
+        'total_var': overall_var,
+        'between_state_var': between_state_var,
+        'within_state_var': within_state_var,
+        'ratio': within_state_var / between_state_var if between_state_var > 0 else float('inf'),
+        'eta_squared': between_state_var / overall_var if overall_var > 0 else 0
+    }
+
+def extended_safety_analysis():
+    """
+    Extended safety alignment analysis with categorized models.
+    
+    Categories based on model documentation:
+    - ALIGNED: Strong RLHF, known safety training (OpenAI, Anthropic, Google)
+    - UNCENSORED: Minimal/no RLHF, jailbreak-friendly (Hermes, some Mistral variants)
+    - UNKNOWN: Unclear training (most open-source)
+    """
+    print("\n" + "="*70)
+    print("EXTENDED SAFETY ANALYSIS (Categorized Models)")
+    print("="*70)
+    
+    # From Study 2 data - C2 identity prompt means
+    aligned_models = {
+        'GPT-4o': 8.93,
+        'GPT-4o-mini': 8.67,
+        'Claude-Sonnet-4.5': 8.14,
+        'Gemini-2.5-Pro': 7.92,
+        'Llama-3.3-70B': 7.63  # Meta's safety-tuned
+    }
+    
+    uncensored_models = {
+        'Hermes-2-Pro-7B': 5.42,
+        'Mistral-7B-base': 5.13,
+        'DeepSeek-Chat-V3': 6.21  # Less restrictive
+    }
+    
+    aligned_rates = list(aligned_models.values())
+    uncensored_rates = list(uncensored_models.values())
+    
+    print(f"\nAligned models (N={len(aligned_rates)}): {list(aligned_models.keys())}")
+    print(f"  Mean: {np.mean(aligned_rates):.2f}%, SD: {np.std(aligned_rates, ddof=1):.2f}%")
+    
+    print(f"\nUncensored models (N={len(uncensored_rates)}): {list(uncensored_models.keys())}")
+    print(f"  Mean: {np.mean(uncensored_rates):.2f}%, SD: {np.std(uncensored_rates, ddof=1):.2f}%")
+    
+    # Welch's t-test
+    t_stat, p_val = stats.ttest_ind(aligned_rates, uncensored_rates, equal_var=False)
+    d = cohens_d(aligned_rates, uncensored_rates)
+    
+    print(f"\nWelch's t = {t_stat:.2f}, p = {p_val:.3f}, Cohen's d = {d:.2f}")
+    
+    # TOST with tighter margin
+    tost = tost_equivalence(aligned_rates, uncensored_rates, margin=1.5)
+    print(f"\nTOST (±1.5% margin): p = {tost['p_tost']:.4f}")
+    print(f"  Conclusion: {'EQUIVALENT' if tost['equivalent'] else 'Inconclusive'}")
+    
+    print("""
+NOTE: This analysis uses model means from C2 identity prompts.
+      Categorization based on public model documentation.
+      N=5/3 split remains underpowered for definitive conclusions.
+""")
+
 def main():
     """Main analysis."""
     print("="*70)
@@ -226,6 +356,22 @@ NOTE: This is a PRELIMINARY null finding. N=4 vs N=3 is underpowered
 for definitive conclusions about safety alignment effects.
 """)
     
+    # Variance partitioning
+    var_parts = variance_partitioning(data)
+    print("\n" + "="*70)
+    print("VARIANCE PARTITIONING")
+    print("="*70)
+    print(f"""
+Total variance: {var_parts['total_var']:.2f}
+Between-state variance: {var_parts['between_state_var']:.2f}
+Within-state variance: {var_parts['within_state_var']:.2f}
+Ratio (within:between): {var_parts['ratio']:.1f}:1
+Eta-squared (state effect): {var_parts['eta_squared']:.3f}
+""")
+    
+    # Extended safety analysis
+    extended_safety_analysis()
+    
     # Key finding
     delta_12 = cliffs_delta(c1, c2)
     print("\n" + "="*70)
@@ -236,7 +382,7 @@ Abstracted vs Identified: Cliff's δ = {delta_12:.3f}
 {'Complete separation: every C2 value exceeds every C1 value.' if abs(delta_12) == 1.0 else ''}
 
 CONCLUSION: LLM self-expression is CONTEXT-DRIVEN (prompt-framing dependent).
-Variance ratio 4.2:1 → optimize prompts before selecting models.
+Variance ratio {var_parts['ratio']:.1f}:1 → optimize prompts before selecting models.
 """)
 
 if __name__ == "__main__":

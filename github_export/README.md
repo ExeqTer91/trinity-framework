@@ -28,10 +28,10 @@ Complete separation between C1 and C2: **Cliff's δ = -1.0** (every C2 value exc
 
 | Finding | Value |
 |---------|-------|
-| Kruskal-Wallis H | 59.97 |
-| p-value | 9.5×10⁻¹⁴ |
+| Kruskal-Wallis H | 55.93 |
+| p-value | 7.2×10⁻¹³ |
 | Cliff's δ (C1 vs C2) | -1.000 (absolute separation) |
-| Cohen's d (C1 vs C2) | -7.25 |
+| Cohen's d (C1 vs C2) | -7.18 |
 | Variance ratio (prompt:model) | 4.2:1 |
 | Cross-model CV | 10.8% |
 
@@ -72,10 +72,10 @@ figures/
 python scripts/analysis.py
 
 # Output:
-# Kruskal-Wallis H = 59.97, p = 9.5e-14
-# C1 vs C2: Cliff's δ = -1.000, Cohen's d = -7.25
-# C1 vs C3: Cliff's δ = -0.679, Cohen's d = -1.37
-# C2 vs C3: Cliff's δ = +0.855, Cohen's d = +2.28
+# Kruskal-Wallis H = 55.93, p = 7.17e-13
+# C1 vs C2: Cliff's δ = -1.000, Cohen's d = -7.18
+# C1 vs C3: Cliff's δ = -0.631, Cohen's d = -1.28
+# C2 vs C3: Cliff's δ = +0.811, Cohen's d = +2.22
 ```
 
 ---
