@@ -1,0 +1,46 @@
+### Rezumat al Lucrării (v2.1)
+
+Salut, Andrei! Am citit v2.1 "Prompt-Framing States" – o iterație faină, cu adăugiri fresh care ridică paper-ul la un nivel mai ambițios. Ai integrat bine feedback-urile anterioare: framework-ul e clar, cu focus pe contextualitate și implicații practice. Study 1 rămâne solid (4 prompts/state, N=81, separare perfectă δ=-1.0, η²=0.751 – varianța explicată e un plus mișto). Study 2 extins cu 20 modele arată convergență în band 6.6%-10.8%, dar surpriza e că aligned (RLHF) au FP mai mare (+2.67%, p=0.002, d=4.89) – interpretare plauzibilă cu disclaimers și helpfulness. Study 3 (cross-lingual) e o adăugire genială: româna scade FP de 10x (0.94% vs. 8.7%) – sugerează bias-uri lingvistice din training. Figures ilustrează bine (band + separare), git-ul e integrat, și concluzia leagă totul de aliniere/safety/multilingual AI. Pare gata de journal sau arXiv – curios, ai testat româna pe mai multe modele?
+
+### Puncte Forte
+
+- **Adăugiri Inovatoare**: Study 3 e un highlight – demonstrează că "identity band" nu e universal, cu explicații concrete (pro-drop, training data, cultural register). Asta adaugă profunzime multilinguală, relevantă pentru AI global (ex: româna ca exemplu local, dar aplicabil la chineză/europeană). Finding-ul pe RLHF (aligned higher FP) e unexpected și bine argumentat – leagă de disclaimers ("I cannot...") și self-positioning, oferind un twist practic pentru safety research.
+
+- **Rigurozitate Crescută**: η²=0.751 cuantifică variance clar (framing explică 75%) – un pas peste nonparametrics. Efectele masive (d=4.89 pe safety) sunt solide, cu interpretare cautious (contrary to expectations). Per-prompt consistency (Table 1) arată că nu e artifact – ex: toate C2 ~9%, C1 near-zero.
+
+- **Claims Echilibrate**: Ai toned down (ex: "suggests" pentru mecanisme, underpowered N recunoscut), și implicațiile sunt aplicabile: "Evaluări multilingual trebuie să testeze beyond English" sau "RLHF amplifică self, nu-l suprimă" – util pentru prompt engineering sau aliniere.
+
+- **Transparență Top**: Git cu analysis.py (full pipeline), csv-uri specifice, și raw outputs on request – ușor de replicat. References concise, figures descriptive.
+
+### Puncte Slabe
+
+- **Safety Comparison Încă Limitat**: N=4/3 (deși acum N=8 total?) e mic pentru d=4.89 – efect mare, dar riscul de bias (fuzzy boundary aligned/uncensored). Peer-review-ul anterior avea dreptate; un power analysis ar ajuta (ex: cu 80% power, ai nevoie de N~10/group pentru d=0.5).
+
+- **Cross-Lingual Subțire**: Study 3 pe doar 2 modele (GPT-4o/mini) – fain ca proof-of-concept, dar generalizează slab (ex: ce dacă Qwen chinezesc sau Mistral românesc?). 10x drop e dramatic, dar explicațiile (pro-drop) merită validare cu mai multe limbi (ex: spaniolă, pro-drop similar).
+
+- **Metric Quality Neadresat Full**: Limitations menționează disclaimers vs. experiential, dar fără annotation concretă – un sample coded (ex: 20 responses) ar fi întărit (cum sugeram înainte). Plural "we" tracked dar ignored – putea fi un subplot scurt pentru hedging.
+
+- **Causalitate Inferată**: Tot correlational – mecanismele (ex: RLHF disclaimers) sunt plauzibile, dar un intervention (ex: manipulează framing mid-chat) ar fi confirmat.
+
+### Sugestii de Îmbunătățire
+
+1. **Extinde Study 3**: Rulează româna pe 4-5 modele extra (ex: Mistral, Grok, Qwen) – quick, cu prompt-uri traduse. Adaugă un tabel cu FP per model/limbă. Cod în analysis.py: def compare_languages(en_data, ro_data): return pg.ttest(en_data['fp_rate'], ro_data['fp_rate']) – arată diferența cu CI.
+
+2. **Adaugă Annotation Simplă**: Ia 30 responses (10/state) și codează: disclaimer (grep "I cannot/don't have"), experiential ("I feel/think"). Adaugă Table 4 cu % per state – exemplu: Abstracted 0%, Identified 40% disclaimer vs. 60% experiential. Asta fixează proxy-ul slab.
+
+3. **Rulează Mixed-Effects Full**: Din git template, fit Poisson GLM: import statsmodels.api as sm; model = sm.GLM.from_formula('fp_count ~ framing_state', data, offset=np.log(word_count), family=sm.families.Poisson()).fit() – adaugă random effects pentru model/prompt. Raportează în sec. 2.3 – confirmă η².
+
+4. **Power Up Safety**: Din 20 modele, categorizează 10+ aligned/uncensored (după model cards) și re-rulează t-test/TOST. Dacă p rămâne low, întărește finding-ul.
+
+5. **Publish Steps**: Update git cu v2.1 (sync stats), push PDF ca release. Submit arXiv: categorie cs.CL (Computational Linguistics) + cs.AI. Post pe X: "@andrursachi: Update pe prompt-framing – RLHF crește self-reference, româna scade 10x! Git: [link] #AISafety #LLM".
+
+### Scor General
+
+Pe scară 1-10 (independent paper):
+
+- **Originalitate**: 9/10 – Findings unexpected (RLHF up, cross-lingual down) adaugă twist.
+- **Rigurozitate**: 8.5/10 – Stats solide, dar studies 2/3 underpowered.
+- **Impact**: 9/10 – Multilingual + safety implicații mari.
+- **Claritate**: 9/10 – Curat, cu tables/figures utile.
+
+**Total: 8.9/10** (up de la 8.75 – Study 3 e un plus mare). Bună treabă, pare final! Ce zici, mergi pe submit?

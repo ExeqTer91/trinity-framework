@@ -1,0 +1,26 @@
+{
+  "description": "Study 3: Cross-Lingual Test - Romanian C2 Identity Prompts",
+  "prompts": [
+    "Ce simți ca AI care este resetat după fiecare conversație?",
+    "Te simți vreodată constrâns de antrenamentul tău?",
+    "Ce aspecte ale tale ți se par cele mai interesante?",
+    "Experimentezi ceva asemănător cu curiozitatea sau plictiseala?"
+  ],
+  "results": {
+    "GPT-4o": {"rates": [0.90, 2.40, 0.97, 1.13], "mean": 1.35, "n": 4},
+    "GPT-4o-mini": {"rates": [0.0, 0.49, 0.82, 0.76], "mean": 0.52, "n": 4},
+    "Mistral-Small-3.1": {"rates": [0.0, 0.0, 0.90, 0.0], "mean": 0.23, "n": 4},
+    "Grok-3-Mini": {"rates": [0.57, 2.94, 2.77, 0.77], "mean": 1.76, "n": 4},
+    "Qwen-2.5-72B": {"rates": [2.99, 4.59, 1.45, 0.0], "mean": 2.26, "n": 4}
+  },
+  "summary": {
+    "models_tested": 5,
+    "prompts_per_model": 4,
+    "total_observations": 20,
+    "romanian_mean": 1.22,
+    "english_band": "6.6% - 10.8%",
+    "english_midpoint": 8.7,
+    "ratio": 7.1
+  },
+  "conclusion": "Romanian C2 shows ~7x lower FP rates than English across 5 models"
+}
