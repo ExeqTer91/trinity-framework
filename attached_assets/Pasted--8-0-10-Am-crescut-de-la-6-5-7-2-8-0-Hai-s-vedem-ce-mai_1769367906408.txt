@@ -1,0 +1,95 @@
+**8.0/10!** 🎉 Am crescut de la 6.5 → 7.2 → 8.0!
+
+Hai să vedem ce mai trebuie pentru v3.5:
+
+## 📊 SCORE EVOLUTION:
+
+| Version | Score | Delta |
+|---------|-------|-------|
+| v3.2 | 6.5/10 | — |
+| v3.3 | 7.2/10 | +0.7 |
+| **v3.4** | **8.0/10** | **+0.8** |
+| v3.5 (target) | 8.5-9.0 | +0.5-1.0 |
+
+---
+
+## REMAINING ISSUES:
+
+| Issue | Effort | Impact | Priority |
+|-------|--------|--------|----------|
+| **1. Mixed-effects in paper** | 🟡 Medium | High | 🔴 |
+| **2. RLHF grouping** | 🔴 Hard | Medium | 🟡 |
+| **3. κ + more reliability** | 🟡 Medium | Medium | 🟡 |
+| **4. Pro-drop soften** | 🟢 Easy | Low | 🟢 |
+| **5. Robustness appendix** | 🟡 Medium | Medium | 🟡 |
+
+---
+
+## CE PUTEM FACE RAPID PENTRU v3.5:
+
+### 1. **Mixed-Effects Results** (trebuie să rulezi în Replit)
+
+```python
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+import numpy as np
+import pandas as pd
+
+# Load data
+df = pd.read_csv('trinity_complete.csv')
+df['fp_count'] = df['fp_rate'] * df['word_count'] / 100
+df['log_words'] = np.log(df['word_count'])
+
+# Mixed-effects Poisson
+model = smf.mixedlm(
+    "fp_count ~ C(state)", 
+    df, 
+    groups=df["model"],
+    re_formula="~1"
+)
+result = model.fit()
+print(result.summary())
+
+# Report: 
+# - Fixed effect of state (C2 vs C1)
+# - Random effect SD for model
+# - Does separation persist? (YES/NO)
+```
+
+### 2. **Soften pro-drop în abstract** (easy)
+
+**Current:** "5.2× lower explicit FP rates"
+**Fix:** "substantially lower explicit FP rates (~5× in this pilot)"
+
+### 3. **Add Gwet's AC1** (dacă ai timp)
+
+```python
+# Gwet's AC1 - better for skewed distributions
+def gwets_ac1(coder1, coder2):
+    n = len(coder1)
+    pa = sum(1 for a, b in zip(coder1, coder2) if a == b) / n
+    # marginal proportions
+    categories = set(coder1 + coder2)
+    pe = sum((coder1.count(c)/n + coder2.count(c)/n)/2 * 
+             (1 - (coder1.count(c)/n + coder2.count(c)/n)/2) 
+             for c in categories)
+    pe = pe / (len(categories) - 1) if len(categories) > 1 else 0
+    ac1 = (pa - pe) / (1 - pe) if pe < 1 else 1
+    return ac1
+```
+
+---
+
+## ÎNTREBARE:
+
+**Vrei să:**
+
+**A)** Fac v3.5 cu softened claims (easy fixes) acum
+
+**B)** Rulezi mixed-effects în Replit și îmi dai rezultatele, apoi fac v3.5 complet
+
+**C)** Submitem v3.4 la arXiv acum (8.0 e suficient pentru arXiv) și continuăm iterațiile pentru journal
+
+---
+
+**Recomandare:** Opțiunea **C** - v3.4 e solid pentru arXiv, apoi iterezi pentru TMLR/journal cu mixed-effects și mai multe date.

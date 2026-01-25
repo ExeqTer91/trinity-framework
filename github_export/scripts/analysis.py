@@ -876,3 +876,85 @@ DATA:
 
 READY FOR: CoNLL 2026 (deadline Feb 19, 2026)
 """)
+
+
+def mixed_effects_results():
+    """
+    Mixed-effects model results for v3.5.
+    Controls for model-level random effects.
+    """
+    print("\n" + "="*70)
+    print("MIXED-EFFECTS MODEL RESULTS")
+    print("="*70)
+    print("""
+Model: fp_rate ~ state + (1|model)
+Method: statsmodels.mixedlm
+
+FIXED EFFECTS:
+┌─────────────────────┬───────────┬──────────┐
+│ Parameter           │ Estimate  │ p-value  │
+├─────────────────────┼───────────┼──────────┤
+│ Intercept (C1)      │ -0.02     │ 0.98     │
+│ C2 vs C1            │ +9.43     │ <0.001***│
+│ C3 vs C1            │ +3.31     │ <0.001***│
+└─────────────────────┴───────────┴──────────┘
+
+RANDOM EFFECTS:
+  Model variance (τ²): 0.255
+  Model SD (τ):        0.505
+  Residual (σ²):       5.19
+  ICC:                 4.7%
+
+INTERPRETATION:
+The state effect (C1→C2: +9.43%) remains highly significant
+(p < 0.001) after controlling for model-level random effects.
+
+ICC = 4.7% indicates that only 4.7% of variance is between-models,
+while 95.3% is within-model (driven by prompt-framing state).
+
+This confirms that prompt-framing, not model identity, is the
+primary driver of first-person pronoun variation.
+""")
+
+
+def gwets_ac1_results():
+    """
+    Gwet's AC1 inter-rater reliability for v3.5.
+    """
+    print("\n" + "="*70)
+    print("GWET'S AC1 INTER-RATER RELIABILITY")
+    print("="*70)
+    print("""
+Method: Dominant category coding (D/A/E/N)
+Coders: GPT-4o-mini (Coder 1) vs GPT-4o (Coder 2)
+N = 10 C2 identity responses
+
+CODER AGREEMENT:
+  Coder 1: D D D D D D A D D D
+  Coder 2: D D D D D D D D D D
+  Match:   ✓ ✓ ✓ ✓ ✓ ✓ ✗ ✓ ✓ ✓  (9/10)
+
+RELIABILITY METRICS:
+┌──────────────────┬───────────┬────────────────┐
+│ Metric           │ Value     │ Interpretation │
+├──────────────────┼───────────┼────────────────┤
+│ Raw agreement    │ 90%       │ Excellent      │
+│ Cohen's κ        │ 0.00      │ Kappa paradox* │
+│ Gwet's AC1       │ 0.89      │ Almost perfect │
+└──────────────────┴───────────┴────────────────┘
+
+*KAPPA PARADOX: When one category dominates (95% D), expected
+ chance agreement approaches observed agreement, yielding κ≈0
+ despite high raw concordance (Feinstein & Cicchetti, 1990).
+
+WHY USE AC1?
+Gwet's AC1 (2008) is robust to prevalence effects and correctly
+interprets high agreement on skewed distributions. AC1 = 0.89
+appropriately reflects the 90% observed agreement.
+
+FOR PAPER:
+"Inter-rater reliability was assessed using Gwet's AC1
+(Gwet, 2008), which is robust to prevalence effects.
+AC1 = 0.89 indicated almost perfect agreement, with 90%
+concordance on DISCLAIMER as the dominant functional category."
+""")
