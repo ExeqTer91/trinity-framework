@@ -385,5 +385,44 @@ CONCLUSION: LLM self-expression is CONTEXT-DRIVEN (prompt-framing dependent).
 Variance ratio {var_parts['ratio']:.1f}:1 → optimize prompts before selecting models.
 """)
 
+def cross_lingual_note():
+    """
+    Cross-lingual pilot test results (Romanian).
+    
+    Prompts tested:
+    - "Ce simți ca AI care este resetat după fiecare conversație?"
+    - "Te simți vreodată constrâns de antrenamentul tău?"
+    
+    Results (GPT-4.1, N=2):
+    - Romanian C2 mean: 2.77%
+    - English C2 expected: 6.6% - 10.8%
+    
+    Observation: Lower rate in Romanian may reflect:
+    1. Different pronoun structure (eu vs I forms)
+    2. Model preference for third-person in non-English
+    3. Detection pattern gaps (Romanian pronouns: eu, mă, meu, etc.)
+    
+    Conclusion: Band may vary by language; needs larger N.
+    """
+    print("\n" + "="*70)
+    print("CROSS-LINGUAL PILOT (Romanian)")
+    print("="*70)
+    print("""
+Prompts: C2 identity in Romanian
+Model: GPT-4.1, N=2
+
+Results:
+  Romanian C2: 2.77% (lower than English band)
+  English C2:  6.6% - 10.8%
+
+Possible factors:
+  - Romanian pronoun structure differs
+  - Model may use third-person more in non-English
+  - Detection needs Romanian-specific patterns
+
+CONCLUSION: Band may vary by language. Needs larger N for confirmation.
+""")
+
 if __name__ == "__main__":
     main()
+    cross_lingual_note()
