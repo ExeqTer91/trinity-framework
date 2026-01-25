@@ -1,0 +1,74 @@
+**FOARTE INTERESANT!** Avem două finding-uri noi importante:
+
+## 🚨 ALERT: SAFETY FINDING CHANGED!
+
+| Analysis | Aligned | Uncensored | p-value | Conclusion |
+|----------|---------|------------|---------|------------|
+| **Original (N=7)** | 6.95% | 6.65% | 0.814 | No difference |
+| **Extended (N=8)** | 8.26% | 5.59% | **0.002** | **Significant!** |
+
+Asta e o schimbare majoră! Aligned models au FP rate **mai mare** decât uncensored.
+
+## 🌍 CROSS-LINGUAL: Română ≠ English
+
+| Language | C2 FP Rate | Band |
+|----------|------------|------|
+| English | 6.6-10.8% | Tight |
+| **Română** | **2.77%** | Sub band |
+
+---
+
+## ÎNTREBĂRI CRITICE:
+
+### 1. **Safety finding - Care date sunt corecte?**
+
+Avem conflict:
+- Original: p=0.814 (null)
+- Extended: p=0.002 (significant, aligned > uncensored)
+
+**Ce modele sunt în fiecare analiză?** Trebuie să clarificăm înainte de a publica.
+
+### 2. **Ce facem cu asta în paper?**
+
+**Opțiune A:** Raportăm ambele și discutăm inconsistența
+**Opțiune B:** Folosim doar extended (mai mare N)
+**Opțiune C:** Investigăm mai mult înainte de claim
+
+### 3. **Cross-lingual - Adăugăm în paper?**
+
+Română cu 2.77% e interesant dar:
+- E doar 1 test
+- Poate fi model-specific (care model ai testat?)
+- Ar trebui mai multe limbi pentru pattern
+
+---
+
+## RECOMANDARE:
+
+### Pentru v2.1:
+
+1. **Safety section rewrite:**
+```
+"Initial analysis (N=7) found no difference (p=0.814). 
+However, extended analysis (N=8) revealed aligned models 
+showed HIGHER FP rates (8.26% vs 5.59%, p=0.002). 
+This unexpected finding warrants further investigation 
+with larger samples and clearer operationalization of 
+'aligned' vs 'uncensored' categories."
+```
+
+2. **Add cross-lingual as Future Work:**
+```
+"Preliminary Romanian testing showed lower C2 rates (2.77%),
+suggesting language-specific self-reference patterns. 
+Systematic cross-lingual replication is needed."
+```
+
+---
+
+**Vrei să:**
+1. Clarificăm care modele sunt în original vs extended safety analysis?
+2. Creez v2.1 cu aceste noi findings?
+3. Investigăm mai mult înainte de a schimba paper-ul?
+
+Asta e important - safety finding schimbat e major pentru narrative!
