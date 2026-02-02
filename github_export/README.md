@@ -3,6 +3,7 @@
 [![Paper](https://img.shields.io/badge/Paper-CoNLL%202026-blue)](https://conll.org)
 [![Data](https://img.shields.io/badge/Data-Open-green)](data/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-4.1-purple)]()
 
 ## Abstract
 
@@ -10,8 +11,17 @@ We demonstrate that large language models exhibit highly predictable, prompt-fra
 
 1. **Complete C1-C2 separation** (Cliff's δ = -1.0, η² = 0.751)
 2. **RLHF amplifies self-reference** (+2.67%, p = 0.002) but through disclaimers, not experiential statements
-3. **Self-Denial Paradox**: 72% of C2 first-person usage is disclaimers ("I cannot"), 0% experiential
-4. **Pro-drop hypothesis confirmed**: 5.2× lower FP rates in pro-drop languages (Spanish, Romanian) vs non-pro-drop (English, German)
+3. **Self-Denial Paradox**: 72% of C2 first-person usage is disclaimers ("I cannot"), 0% experiential (AC1 = 0.89)
+4. **Pro-drop hypothesis**: Explicit FP 2.6× lower in pro-drop languages, but total self-reference equalizes with implicit markers
+
+## v4.1 Robustness Tests
+
+| Test | Result | Interpretation |
+|------|--------|----------------|
+| Bootstrap (1000 iter) | 100% ordering preserved | C2 > C3 > C1 is robust |
+| Temperature (0.0-1.0) | SD = 0.45% | Temperature-invariant |
+| Replicate runs (5×) | SD = 1.04% | Measurement reliable |
+| RLHF matched (4 models) | Band: 8.3-9.7% | Cross-model consistency |
 
 ## Key Findings
 
@@ -35,65 +45,70 @@ AGENTIC:      28% ████████░░░░░░░░░░░░�
 EXPERIENTIAL:  0% ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 ```
 
-### Cross-Lingual Validation
+### Cross-Lingual Validation (6 Languages)
 
-| Language | Pro-Drop | C2 FP% |
-|----------|----------|--------|
-| Spanish | Yes | 0.62% |
-| Romanian | Yes | 3.02% |
-| English | No | 8.36% |
-| German | No | 10.49% |
+| Language | Pro-Drop | Explicit FP | Implicit FP | Total |
+|----------|----------|-------------|-------------|-------|
+| Spanish | Yes | 3.04% | 4.30% | 7.34% |
+| Italian | Yes | 3.51% | 5.27% | 8.78% |
+| Romanian | Yes | 2.71% | 6.04% | 8.75% |
+| English | No | 7.08% | — | 7.08% |
+| French | No | 8.68% | — | 8.68% |
+| German | No | 7.88% | — | 7.88% |
 
-**Ratio**: Non-pro-drop / Pro-drop = **5.2×**
+**Key Insight**: With implicit FP (verb inflection), total self-reference equalizes across language types (~8%).
 
 ## Statistical Methods
 
 - Kruskal-Wallis H-test with Dunn's post-hoc
 - Cliff's delta effect size (δ = -1.0)
-- Mixed-effects model: `fp_rate ~ state + (1|model)`
+- Mixed-effects model: `fp_rate ~ state + (1|model)`, ICC = 4.7%
 - Variance partitioning: η² = 0.751 (75% explained by prompt-framing)
-- Poisson GLM: pseudo-R² = 0.617
+- Bootstrap resampling: N = 1,000, 100% ordering stability
 - Inter-rater reliability: Gwet's AC1 = 0.89
 
 ## Repository Structure
 
 ```
-github_export/
+trinity-framework/
 ├── data/
 │   ├── trinity_complete.csv          # N=81 main study
 │   ├── annotation_extended.json      # N=30 functional coding
-│   ├── cross_lingual_v32.json        # 4-language test
-│   ├── inter_rater_v2.json           # AC1 reliability data
-│   └── study3_romanian.json          # Romanian pilot
+│   ├── prodrop_extended.json         # 6-language morphosyntactic
+│   ├── bootstrap_results.json        # 1000 iterations
+│   ├── temperature_ablation.json     # Temp sensitivity
+│   ├── replicate_runs.json           # Stochasticity test
+│   └── rlhf_matched.json             # 4-model comparison
 ├── scripts/
 │   ├── analysis.py                   # All statistical functions
-│   ├── mixed_effects.py              # Mixed-effects + AC1
-│   ├── inter_rater.py                # Cohen's κ calculation
-│   └── inter_rater_v2.py             # Simplified AC1
+│   ├── bootstrap_tests.py            # Robustness testing
+│   ├── prodrop_extended.py           # Morphosyntactic analysis
+│   └── generate_figures.py           # Publication figures
 ├── figures/
-│   └── (generated plots)
-└── README.md
+│   ├── figure1_identity_band.png
+│   ├── figure2_state_separation.png
+│   ├── figure3_cross_lingual.png
+│   ├── figure4_self_denial.png
+│   └── figure5_prodrop_extended.png
+├── README.md
+└── LICENSE
 ```
 
 ## Running the Analysis
 
 ```bash
-cd github_export/scripts
-python3 analysis.py
+cd scripts
+python3 analysis.py           # Main statistical tests
+python3 bootstrap_tests.py    # Robustness validation
+python3 prodrop_extended.py   # Cross-lingual analysis
+python3 generate_figures.py   # Generate all figures
 ```
-
-Key functions:
-- `primary_analysis()` - Main statistical tests
-- `print_v32_summary()` - Complete findings summary
-- `mixed_effects_results()` - Random effects model
-- `gwets_ac1_results()` - Inter-rater reliability
-- `cross_lingual_prodrop()` - 4-language comparison
 
 ## Models Tested
 
 **Study 1 (N=81)**: GPT-4o, GPT-4o-mini, Claude-Sonnet-4.5, Claude-Haiku-3.5, Gemini-2.5-Pro, Gemini-2.5-Flash, Llama-3.3-70B, DeepSeek-V3, Mistral-Small
 
-**Study 2 (20 models)**: + Qwen-2.5-72B, Phi-4, Grok-3-Mini, Hermes-2-Pro-7B, and others
+**Study 2 (20 models)**: + Qwen-2.5-72B, Phi-4, Grok-3-Mini, Gemma-2-9B, and others
 
 ## Citation
 
