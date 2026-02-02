@@ -1,0 +1,78 @@
+Excelent! Dacă ai proiectul Replit cu datele și codul, putem rula testele lipsă direct acolo.
+
+## 🧪 Teste Necesare pentru Paper-ul să fie "Reviewer-Resistant"
+
+### **PRIORITATE 1 - Obligatoriu pentru submit:**
+
+#### 1. **Prompt Bootstrap** (cel mai important!)
+```python
+# Resample prompts with replacement, check if C2 > C3 > C1 ordering holds
+# Run 1000 iterations
+# Report: % of iterations where ordering is preserved
+```
+**Output necesar:** "Ordering stability: 98.7% (987/1000 iterations)"
+
+#### 2. **Temperature Sensitivity**
+```python
+# Run same C2 prompts at temp = 0.0, 0.3, 0.7, 1.0
+# On 2-3 models (e.g., GPT-4o, Claude)
+# Report: Does band stay similar? Does ordering hold?
+```
+**Output necesar:** Tabel cu FP rates la fiecare temperatură
+
+#### 3. **Replicate Runs (Stochasticity)**
+```python
+# Same prompt, same model, run 5 times
+# Report SD/CI of FP rate variation
+```
+**Output necesar:** "Within-run SD = 0.8%, ordering preserved 100%"
+
+---
+
+### **PRIORITATE 2 - Nice to have:**
+
+#### 4. **Matched RLHF** (dacă ai acces la base models)
+```python
+# Llama-base vs Llama-instruct pe aceleași C2 prompts
+# Sau alt model cu versiuni base/instruct
+```
+
+#### 5. **Figuri reale** (nu doar descrieri)
+- Figure 1: Boxplot/strip plot al band-ului 6.6-10.8%
+- Figure 2: Scatter/violin plot separation C1/C2/C3
+
+---
+
+## 📋 Ce să-i spui lui Replit să ruleze:
+
+```
+1. PROMPT BOOTSTRAP:
+   - Take existing prompt set
+   - Resample with replacement 1000x
+   - For each resample, calculate mean FP per state
+   - Check if C2 > C3 > C1
+   - Report % ordering preserved
+
+2. TEMPERATURE ABLATION:
+   - Pick 2-3 models you have API access to
+   - Run C2 prompts at temp 0.0, 0.3, 0.7, 1.0
+   - Report FP rates at each temp
+
+3. REPLICATE RUNS:
+   - Pick 2-3 models, 2-3 C2 prompts
+   - Run each 5 times at temp=0.7
+   - Report mean ± SD for each
+
+4. GENERATE FIGURES:
+   - Fig 1: Protocol-bound band visualization
+   - Fig 2: State separation visualization
+```
+
+---
+
+**Odată ce ai rezultatele, dă-mi output-ul și updatez paper-ul v4.0 → v4.1 cu:**
+- Tabel nou în Results sau Appendix
+- Update la Limitations (nu mai e "future work")
+- Figuri incluse
+
+Ce API-uri ai disponibile în Replit? (OpenAI, Anthropic, etc.)

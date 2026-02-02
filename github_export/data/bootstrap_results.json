@@ -1,0 +1,15 @@
+{
+  "test": "prompt_bootstrap",
+  "n_iterations": 1000,
+  "ordering_preserved": 1000,
+  "ordering_pct": 100.0,
+  "c1_mean": 0.09,
+  "c1_ci_lower": 0.02,
+  "c1_ci_upper": 0.17,
+  "c2_mean": 9.38,
+  "c2_ci_lower": 8.74,
+  "c2_ci_upper": 10.07,
+  "c3_mean": 3.23,
+  "c3_ci_lower": 2.12,
+  "c3_ci_upper": 4.59
+}
