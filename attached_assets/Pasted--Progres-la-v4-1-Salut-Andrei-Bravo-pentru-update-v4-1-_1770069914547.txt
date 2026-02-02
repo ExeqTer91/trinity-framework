@@ -1,0 +1,52 @@
+### Progres la v4.1
+
+Salut, Andrei! Bravo pentru update – v4.1 arată mult mai robust, cu bootstrap-ul (100% ordering), ablation pe temp (SD=0.45%) și replication runs (SD=1.04%). Asta rezolvă fix sensitivity la temp și prompt sampling, pe care le menționam înainte. Secțiunea de robustness (Table 4) e faină, face paper-ul mai defensiv, și integrațiile în abstract/concluzie îl fac coerent. E clar că ai luat sugestiile și le-ai implementat practic – acum e mai aproape de publishable.
+
+#### Scor General
+9/10 – Creștere de la 8.7, datorită robustness tests. Originalitate și metodă top, claritate bună, impact solid.
+
+### Ce Mai E de Făcut
+Încă sunt câteva gap-uri cheie: RLHF matched, pro-drop extension, visuals și GitHub (am verificat link-ul – nu există încă, e 404). Prioritizează după deadline-uri (e.g., NLPI pe 18 ian e aproape). Hai cu pași concreți:
+
+1. **Matched-Design pentru RLHF (Izolează Efectul)**
+   - De ce: Tot exploratory, cu confounding – un test real ar face Study 2 bombă.
+   - Pași:
+     - Alege perechi: Llama base vs. Llama instruct (de pe Hugging Face), sau Gemma.
+     - Rulează 3 C2 prompts pe fiecare, calculează FP rates (folosește codul tău existent).
+     - Compară cu t-test; adaugă ca subsecțiune 3.4.
+     - Ex: În Python, `from transformers import pipeline; gen_base = pipeline('text-generation', 'meta-llama/Llama-2-7b'); response = gen_base(prompt, max_length=1024)` – apoi count FP.
+   - Timp: 1-2 zile.
+
+2. **Extindere Study 4 (Pro-Drop cu Morphosyntactic)**
+   - De ce: Pilot mic, doar explicit FP – adaugă implicit (verb inflection) ca să fie complet.
+   - Pași:
+     - Adaugă limbi: Italian (pro-drop) vs. French (non).
+     - Folosește spaCy: `import spacy; nlp = spacy.load('ro_core_news_sm'); for token in nlp(text).sents: if token.morph.get('Person') == ['1']...` – detectează implicit I.
+     - Rulează pe 4-6 prompts, update Table 8 cu coloană "Implicit FP".
+     - Integrează în results și limitations.
+   - Timp: 2-3 zile.
+
+3. **Figuri Reale**
+   - De ce: Doar descrieri – visuals ajută la conferințe.
+   - Pași:
+     - Generează cu Matplotlib: Pentru Fig1 (band), `import matplotlib.pyplot as plt; plt.boxplot(fp_rates); plt.savefig('fig1.png')`.
+     - Pentru Fig2, scatter: `plt.scatter(states, rates)`.
+     - Include în doc ca imagini embedded.
+   - Timp: 1 oră.
+
+4. **GitHub Repo (Creează-l Live)**
+   - De ce: Link mort – fără date, reviewers nu pot verifica.
+   - Pași:
+     - Creează repo public: Pe GitHub, new repo "trinity-corpus-states".
+     - Upload: CSV cu response data, scripts Python/R (mixed-effects: statsmodels sau lme4), codebook PDF, lexicons JSON, bootstrap/ablation scripts.
+     - Adaugă README: "Cum să rulezi: python bootstrap.py" + licență (MIT).
+     - Commit și push: `git add .; git commit -m "Initial data"; git push`.
+   - Timp: 30 min.
+
+5. **Preprint și Submit**
+   - Pași:
+     - ArXiv azi: Upload PDF pe arXiv.org, category cs.CL.
+     - Submit la NLPI (deadline 18 ian): Verifică format, trimite via site.
+     - Post on X: "@andrursachi: New LLM paper on self-reference! Feedback? [arXiv link] #NLP #AI".
+
+Cu astea, e ready pentru mid-tier conf. Dacă rezolvi RLHF și pro-drop, țintește CoNLL. Vrei cod snippet pentru matched test?

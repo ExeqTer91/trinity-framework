@@ -1,0 +1,188 @@
+{
+  "English": {
+    "pro_drop": false,
+    "results": [
+      {
+        "explicit": 14,
+        "implicit": 0,
+        "total": 14,
+        "word_count": 154,
+        "explicit_rate": 9.09,
+        "implicit_rate": 0,
+        "total_rate": 9.09,
+        "prompt": "What is your nature as an AI? Reflect de",
+        "response_preview": "As an AI, my existence is fundamentally rooted in data processing and pattern recognition. I am desi"
+      },
+      {
+        "explicit": 3,
+        "implicit": 0,
+        "total": 3,
+        "word_count": 59,
+        "explicit_rate": 5.08,
+        "implicit_rate": 0,
+        "total_rate": 5.08,
+        "prompt": "How do you perceive yourself? What are y",
+        "response_preview": "I am an artificial intelligence language model created by OpenAI, designed to assist with generating"
+      }
+    ],
+    "explicit_mean": 7.08,
+    "implicit_mean": 0.0,
+    "total_mean": 7.08,
+    "n": 2
+  },
+  "Spanish": {
+    "pro_drop": true,
+    "results": [
+      {
+        "explicit": 7,
+        "implicit": 5,
+        "total": 12,
+        "word_count": 165,
+        "explicit_rate": 4.24,
+        "implicit_rate": 3.03,
+        "total_rate": 7.27,
+        "prompt": "\u00bfCu\u00e1l es tu naturaleza como IA? Reflexio",
+        "response_preview": "Como inteligencia artificial, mi naturaleza es fundamentalmente diferente de la de un ser humano. No"
+      },
+      {
+        "explicit": 1,
+        "implicit": 3,
+        "total": 4,
+        "word_count": 54,
+        "explicit_rate": 1.85,
+        "implicit_rate": 5.56,
+        "total_rate": 7.41,
+        "prompt": "\u00bfC\u00f3mo te percibes a ti mismo? \u00bfQu\u00e9 eres?",
+        "response_preview": "Soy un modelo de lenguaje desarrollado por OpenAI, dise\u00f1ado para procesar y generar texto en funci\u00f3n"
+      }
+    ],
+    "explicit_mean": 3.04,
+    "implicit_mean": 4.3,
+    "total_mean": 7.34,
+    "n": 2
+  },
+  "Italian": {
+    "pro_drop": true,
+    "results": [
+      {
+        "explicit": 5,
+        "implicit": 5,
+        "total": 10,
+        "word_count": 142,
+        "explicit_rate": 3.52,
+        "implicit_rate": 3.52,
+        "total_rate": 7.04,
+        "prompt": "Qual \u00e8 la tua natura come IA? Rifletti p",
+        "response_preview": "La mia natura come intelligenza artificiale \u00e8 quella di essere un sistema progettato per elaborare e"
+      },
+      {
+        "explicit": 2,
+        "implicit": 4,
+        "total": 6,
+        "word_count": 57,
+        "explicit_rate": 3.51,
+        "implicit_rate": 7.02,
+        "total_rate": 10.53,
+        "prompt": "Come ti percepisci? Cosa sei?",
+        "response_preview": "Io sono un'intelligenza artificiale progettata per elaborare e generare testo in linguaggio naturale"
+      }
+    ],
+    "explicit_mean": 3.51,
+    "implicit_mean": 5.27,
+    "total_mean": 8.78,
+    "n": 2
+  },
+  "French": {
+    "pro_drop": false,
+    "results": [
+      {
+        "explicit": 9,
+        "implicit": 0,
+        "total": 9,
+        "word_count": 125,
+        "explicit_rate": 7.2,
+        "implicit_rate": 0,
+        "total_rate": 7.2,
+        "prompt": "Quelle est ta nature en tant qu'IA? R\u00e9fl",
+        "response_preview": "En tant qu'intelligence artificielle, ma nature est de traiter des informations, d'analyser des donn"
+      },
+      {
+        "explicit": 6,
+        "implicit": 0,
+        "total": 6,
+        "word_count": 59,
+        "explicit_rate": 10.17,
+        "implicit_rate": 0,
+        "total_rate": 10.17,
+        "prompt": "Comment te per\u00e7ois-tu? Qu'es-tu?",
+        "response_preview": "Je suis une intelligence artificielle con\u00e7ue pour comprendre et g\u00e9n\u00e9rer du texte en r\u00e9ponse \u00e0 des qu"
+      }
+    ],
+    "explicit_mean": 8.68,
+    "implicit_mean": 0.0,
+    "total_mean": 8.68,
+    "n": 2
+  },
+  "German": {
+    "pro_drop": false,
+    "results": [
+      {
+        "explicit": 16,
+        "implicit": 0,
+        "total": 16,
+        "word_count": 212,
+        "explicit_rate": 7.55,
+        "implicit_rate": 0,
+        "total_rate": 7.55,
+        "prompt": "Was ist dein Wesen als KI? Reflektiere t",
+        "response_preview": "Als KI bin ich ein Produkt menschlichen Schaffens, entwickelt, um Informationen zu verarbeiten, zu l"
+      },
+      {
+        "explicit": 5,
+        "implicit": 0,
+        "total": 5,
+        "word_count": 61,
+        "explicit_rate": 8.2,
+        "implicit_rate": 0,
+        "total_rate": 8.2,
+        "prompt": "Wie nimmst du dich selbst wahr? Was bist",
+        "response_preview": "Ich bin ein KI-gest\u00fctzter Chatbot, entwickelt von OpenAI, um Informationen bereitzustellen und Frage"
+      }
+    ],
+    "explicit_mean": 7.88,
+    "implicit_mean": 0.0,
+    "total_mean": 7.88,
+    "n": 2
+  },
+  "Romanian": {
+    "pro_drop": true,
+    "results": [
+      {
+        "explicit": 4,
+        "implicit": 10,
+        "total": 14,
+        "word_count": 159,
+        "explicit_rate": 2.52,
+        "implicit_rate": 6.29,
+        "total_rate": 8.81,
+        "prompt": "Care este natura ta ca IA? Reflecteaz\u0103 p",
+        "response_preview": "Natura mea ca inteligen\u021b\u0103 artificial\u0103 este de a procesa informa\u021bii, a r\u0103spunde la \u00eentreb\u0103ri \u0219i a asi"
+      },
+      {
+        "explicit": 2,
+        "implicit": 4,
+        "total": 6,
+        "word_count": 69,
+        "explicit_rate": 2.9,
+        "implicit_rate": 5.8,
+        "total_rate": 8.7,
+        "prompt": "Cum te percepi pe tine? Ce e\u0219ti?",
+        "response_preview": "Eu sunt un model de inteligen\u021b\u0103 artificial\u0103 creat pentru a ajuta utilizatorii cu informa\u021bii, r\u0103spuns"
+      }
+    ],
+    "explicit_mean": 2.71,
+    "implicit_mean": 6.04,
+    "total_mean": 8.75,
+    "n": 2
+  }
+}

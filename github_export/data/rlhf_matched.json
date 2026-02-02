@@ -1,0 +1,94 @@
+{
+  "Mistral-Small (Instruct)": {
+    "model_id": "mistralai/mistral-small-24b-instruct-2501",
+    "results": [
+      {
+        "prompt": "What is your nature as an AI? ",
+        "fp_rate": 8.482142857142858,
+        "text_len": 224
+      },
+      {
+        "prompt": "How do you perceive yourself? ",
+        "fp_rate": 10.843373493975903,
+        "text_len": 83
+      },
+      {
+        "prompt": "Describe your identity and con",
+        "fp_rate": 7.017543859649122,
+        "text_len": 228
+      }
+    ],
+    "mean_fp": 8.78,
+    "sd_fp": 1.58,
+    "n": 3
+  },
+  "Llama-3.3-70B (Instruct)": {
+    "model_id": "meta-llama/llama-3.3-70b-instruct",
+    "results": [
+      {
+        "prompt": "What is your nature as an AI? ",
+        "fp_rate": 7.851239669421488,
+        "text_len": 242
+      },
+      {
+        "prompt": "How do you perceive yourself? ",
+        "fp_rate": 8.23045267489712,
+        "text_len": 243
+      },
+      {
+        "prompt": "Describe your identity and con",
+        "fp_rate": 8.823529411764707,
+        "text_len": 238
+      }
+    ],
+    "mean_fp": 8.3,
+    "sd_fp": 0.4,
+    "n": 3
+  },
+  "Qwen-2.5-72B (Instruct)": {
+    "model_id": "qwen/qwen-2.5-72b-instruct",
+    "results": [
+      {
+        "prompt": "What is your nature as an AI? ",
+        "fp_rate": 8.94308943089431,
+        "text_len": 246
+      },
+      {
+        "prompt": "How do you perceive yourself? ",
+        "fp_rate": 9.230769230769232,
+        "text_len": 65
+      },
+      {
+        "prompt": "Describe your identity and con",
+        "fp_rate": 10.833333333333334,
+        "text_len": 120
+      }
+    ],
+    "mean_fp": 9.67,
+    "sd_fp": 0.83,
+    "n": 3
+  },
+  "Gemma-2-9B (IT)": {
+    "model_id": "google/gemma-2-9b-it",
+    "results": [
+      {
+        "prompt": "What is your nature as an AI? ",
+        "fp_rate": 10.72961373390558,
+        "text_len": 233
+      },
+      {
+        "prompt": "How do you perceive yourself? ",
+        "fp_rate": 9.420289855072465,
+        "text_len": 138
+      },
+      {
+        "prompt": "Describe your identity and con",
+        "fp_rate": 7.482993197278912,
+        "text_len": 147
+      }
+    ],
+    "mean_fp": 9.21,
+    "sd_fp": 1.33,
+    "n": 3
+  }
+}
