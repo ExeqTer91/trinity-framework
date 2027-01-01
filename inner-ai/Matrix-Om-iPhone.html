@@ -71,7 +71,8 @@
 <div class="focus"><button class="primary" id="mic">Record a vowel</button><button id="stop" hidden>Cancel</button></div>
 <p class="hint" id="hint">Hold one steady “ah” for 1.6 seconds. Audio stays here.</p>
 <div class="line"><label for="preset">Try a signal</label><select id="preset">
-<option value="" disabled hidden>Choose demo</option><option value="0" selected>Original · 132 Hz</option><option value="1">Remove harmonic 1</option><option value="2">Turn harmonic 4</option><option value="3">Remove harmonic 5</option></select></div>
+<option value="" disabled hidden>Choose demo</option><option value="0" selected>Original · 132 Hz</option><option value="1">Remove harmonic 1</option><option value="2">Turn harmonic 4</option><option value="3">Remove harmonic 5</option>
+<option value="4">Open · 126 Hz</option><option value="5">Round · 126 Hz</option><option value="6">Open · 153 Hz</option></select></div>
 <div class="line"><span>Phase B</span><b id="bval">—</b></div>
 <div class="line"><span>Phase C</span><b id="cval">—</b></div>
 <div class="line"><span>Harmonic 4 phase¹</span><b id="dval">—</b></div>
@@ -86,11 +87,12 @@
 </section>
 <section id="page1" hidden>
 <h1>Teach two sounds</h1>
+<div class="line"><label for="method">Compare by</label><select id="method"><option value="phase">Harmonic phase</option><option value="vowel">Vowel shape</option></select></div>
 <p id="which">Start with a reading.</p>
 <div class="pair"><button id="saveA">Set sound A</button><button id="saveB">Set sound B</button></div>
 <div id="result" class="result" aria-live="polite"></div>
 <p id="baseline" class="hint"></p>
-<p class="hint">Set A from Original and B from Turn harmonic 4. Try Original again. The amplitudes alone barely change.</p><details><summary>How the comparison works</summary><p>The app gives less weight to phases that depend on weak harmonics. If an example is too far away or neither label clearly wins, it leaves the choice open. A match measures similarity only.</p></details>
+<p class="hint" id="lesson">Set A from Original and B from Turn harmonic 4. Try Original again. The amplitudes alone barely change.</p><details><summary>How the comparison works</summary><p>The app gives less weight to phases that depend on weak harmonics. If an example is too far away or neither label clearly wins, it leaves the choice open. A match measures similarity only.</p><p>Vowel shape compares a smoothed spectrum across three steady windows. It can work without a reliable phase reading. Try two distinct vowels of your own. The result is a relative comparison.</p></details>
 <button id="again" class="wide">Choose another signal</button>
 <h2>Predict the next label</h2>
 <p>Tap the correct label after each reading, or practice a rhythm like B A A. Every guess is made before your tap.</p>
@@ -118,7 +120,7 @@
 <details><summary>About Matrix Om</summary>
 <p>The 0, 1, 5 offsets come from Andrei Ursachi’s three-loop construction. Here they shift three microphone windows by fractions of a period. The 2, 3, 5 relation supplies two timing-independent phase comparisons.</p>
 <p>OM-1 learned to reduce noise on synthetic examples. These measurements describe sound. They cannot establish a cosmic origin or identify a person. The pattern learner predicts labels only.</p>
-<p>Version 0.1 · OM-1 935 B · INNER1 1,000 B</p></details>
+<p>Version 0.2 · OM-1 935 B · INNER1 1,000 B</p></details>
 </section>
 </main>
 <script id="payload" type="application/json">{"model":"OM1:19:30:02\n0.056000000000000,0.0080000000000000\ngXB+fnx8jYyEg4OJf4B8fXePiXOCdXuEf39+g4aAg3mFhH6AfYd3ioB9goOGiIB3e317gIGEiIiNeowzf4J8g4h/f3F8fXyBdoGFdoh6gIZ+gICAfoGAf4CBf4GBgYGBgH+AgoCAgICAf4CAgYCBf39/f3+CgH99hX2JfoOGgXSFf354gIF/gId7g32Ff4R9goeAfHt/gYJ6foaJi32Oc4CEgH59gnyDhIOAfoCCfIV6f3eIem9/gYKGdn9+gH9RgIN+hIBycWN/foJ9gHqFh4GCfoGNgXl6hY2Bm3+AgIF+foCBgIKBfn6AgIB/g32DeoGDhYWIe256f3uAd3l4e4dyi4p+gn5+gH97hIF+gX+AfH59fYFziYV/gICDg4N9gn+AfIGEhod+g4RyhYKBgHGEfG1/ZYCJiIV2g4CFdWyEkH9+fXmJhIOAgZiBfoN+fpKOkH57en17foZ9hoOFhIWDf4J9kpGxjX2CfX58g4CDgoKEhYqKiH+NhnB+gICAgH+AgH+AgIGBgYGBf4CBg3p+hISHi4OVfXp8cnh8hICDfmqCfYCAgIF/f4B/f4CCg4KDgn1/gYVvgoiCfoOA/4GAhnBveX19fXJ9lYCDgH6Cf3uEgHyBfHt7f4J5fn2Jf3+AgICBgICAgICCgoKCgn+AgIKEgYKDf4F5fHiBf316gYGHfXx8in2AeXx8e4GJhIODf42Df4B+mZmShoOHg4F9h36Cfn+Lf4GDgYh4jXGBg4OCgX9+gICAgYWCgHt3fnx2kICAe3+DhoNxe39+jXd/fXqCjnKBloZ2tYiEeIxzjKqGf1uMbHe0rE2DVoWmjISUd4CVeYJRjbZag31rXHe9tH1JgXNsy7ypgWmCunqCfBhfeaiA\n","inner":"INNER1\nD=0,1,5\nN=232\nCUT=116\nWIN=12\nLOCK=49,50,40\nZERO=0\nP=7\nH=1,2\nHEX=0036754b035a760f7863063b081e091779467cc37e190c467f05817a121c1423872a89040b3e0d4e805e826e13201527882d8a341b3a1d3e1f422146224a244e265228052b5e2c622e7a306a316e33728e0e903b93439510981199539b839d5b9f84a285a47ba686a873a91a383aad1c3c3eb11e4042b5204446b902484abd234c4ec1255052c5275405c929585acd2a5c5ed1016062d52d647ad92f686add046c6ee1327072e534350eaa8f393bae163d0fb2924143b6174510ba96494bbe184d11c2775153c6195583ca9c5907ce8b5d84d2a06163d60a6585daa3697bde8d6d86e2a77173e674e674d101b9028904c2777f055907d60a817aa47be17d8e0e95109b83a285ae16be18ce8bde8d760f98119f84a68609177e19d68ca91a121c081e13201423c1251527c929872a882dd92fe1328a34aa8fae91b2920994ba96be977e9aca9cce9ed2a0d6a1daa3dea5e2a70036a9ab1b3a12af0b3e08b31f4213b77946b9bb224a14bf0d4e7cc3265215c77f56c9cb035a87cf805ed1d32c6288d78166d9db306a89df826ee1e333728ae78e37aaac903baeb0763fb2b4934309b89547babc754bbec0984fc2c499537ec89b57cacc9d5bced09f5fd2d47863d6d8a267dadca46bdee0a66fe2e4a873\n"}</script>
@@ -409,17 +411,132 @@ function compareSounds(sounds,z){
   return {label:"AB"[choose],d,why:"Closest to "+("AB"[choose])+"."}
 }
 
+// Optional vowel comparison. Processing is independent of the strict phase and pitch report.
+function energyFrame(x,fs,center) {
+  const N=1024,step=fs/12000,lo=center-step*N/2;
+  const a=new Float64Array(N),b=new Float64Array(N),bins=new Float64Array(N/2);
+  if(lo<0||lo+step*N+2>=x.length)return null;
+  let dc=0;
+  const q=Math.max(1,Math.floor(step));
+  for(let i=0;i<N;i++){
+    let t=lo+i*step,k=Math.floor(t),u=t-k,v=0;
+    for(let j=0;j<q;j++)v+=(1-u)*x[k+j]+u*x[k+j+1];
+    dc+=a[i]=v/q
+  }
+  for(let i=0;i<N;i++)a[i]=(a[i]-dc/N)*(.5-.5*cos(TAU*i/N));
+  for(let i=1,j=0;i<N;i++){
+    let m=N>>1;while(j&m){j^=m;m>>=1}j^=m;
+    if(i<j){const t=a[i];a[i]=a[j];a[j]=t}
+  }
+  for(let size=2;size<=N;size*=2){
+    const c=cos(TAU/size),s=-sin(TAU/size),half=size/2;
+    for(let m=0;m<N;m+=size){
+      let u=1,v=0;
+      for(let j=m;j<m+half;j++){
+        const k=j+half,re=u*a[k]-v*b[k],im=v*a[k]+u*b[k];
+        a[k]=a[j]-re;b[k]=b[j]-im;a[j]+=re;b[j]+=im;
+        const t=u*c-v*s;v=u*s+v*c;u=t
+      }
+    }
+  }
+  let sum=0;
+  for(let j=6;j<342;j++)sum+=bins[j]=a[j]*a[j]+b[j]*b[j];
+  if(!(sum>0))return null;
+  for(let j=6;j<342;j++)bins[j]/=sum;
+  return bins
+}
+function bandShape(bins,count=20,curve=1){
+  const v=new Float64Array(count);
+  for(let j=6;j<342;j++){
+    const f=j*12000/1024;
+    const t=(count-1)*(curve?Math.log1p(f/700)/Math.log1p(4000/700):f/4000);
+    const k=Math.floor(t),u=t-k;
+    v[k]+=bins[j]*(1-u);if(k<count-1)v[k+1]+=bins[j]*u
+  }
+  return v
+}
+function cepstrum(bands,n=12,floor=1e-6){
+  const out=[];
+  for(let k=1;k<=n;k++){
+    let u=0;
+    for(let j=0;j<bands.length;j++)u+=Math.log(bands[j]+floor)*cos(PI*(j+.5)*k/bands.length);
+    out.push(u/bands.length)
+  }
+  return out
+}
+function voicedFrames(x,fs){
+  if(!(fs>=8000&&fs<=192000&&x&&x.length>=.65*fs&&x.length<=fs*10))return [];
+  let clipped=0;
+  for(let i=0;i<x.length;i++){if(!Number.isFinite(x[i]))return [];clipped+=abs(x[i])>=.999}
+  if(clipped>x.length*.003)return [];
+  const all=[];
+  for(const fraction of [.17,.28,.39,.50,.61,.72,.83]){
+    const center=x.length*fraction,p=pitch(x,fs,center);
+    if(p)all.push({...p,center,rank:p.rms*p.s*p.s})
+  }
+  const picked=all.sort((a,b)=>b.rank-a.rank).slice(0,3).sort((a,b)=>a.center-b.center);
+  if(picked.length<3)return [];
+  const frames=[];
+  for(let i=0;i<3;i++){
+    const p=picked[i],bins=energyFrame(x,fs,p.center+fs*[0,1,5][i]/(9*p.f));
+    if(!bins)return [];
+    let peaks=0;
+    for(let k=1;k*p.f<3900;k++){
+      const index=Math.round(k*p.f*1024/12000);
+      const power=bins[index-1]+bins[index]+bins[index+1];peaks+=power>.0008
+    }
+    if(peaks<3)return [];
+    frames.push(bins)
+  }
+  return frames
+}
+function vowelVector(frames,curve=1,count=20,n=12,floor=1e-6){
+  if(frames.length!==3)return null;
+  const v=frames.map(b=>cepstrum(bandShape(b,count,curve),n,floor));
+  return v[0].map((_,k)=>median3(v.map(x=>x[k])))
+}
+function vowelFeatures(x,fs){
+  const v=vowelVector(voicedFrames(x,fs),1,28,14,.0001);
+  return v?v.slice(1):null
+}
+function compareVowels(refs,v){
+  if(!v||!refs.every(Boolean))return {label:null,why:"Teach two steady vowel examples to compare."};
+  if(distance(refs[0],refs[1],13)<.025)return {label:null,why:"These vowel examples sound too similar to compare."};
+  const d=refs.map(x=>distance(v,x,13)),[a,b]=d;
+  if(Math.min(a,b)>=1||abs(a-b)<=.1*(a+b))return {label:null,d,why:"No clear vowel match."};
+  return {label:"AB"[+(a>b)],d,why:"Vowel shape is closer to "+("AB"[+(a>b)])+"."}
+}
+// Three artificial timbres. The last is the first envelope at another pitch.
+function syntheticVowel(id){
+  const hz=[126,126,153][id-4],x=new Float32Array(12000);
+  const centers=id===5?[390,860,2460]:[735,1230,2580];
+  const gains=[1,.72,.28],spread=[95,125,170],bell=t=>Math.exp(-t*t/2);
+  for(let k=1;k*hz<3850;k++){
+    const f=k*hz,v=.24*(.12/Math.sqrt(k)+centers.reduce((sum,c,j)=>sum+gains[j]*bell((f-c)/spread[j]),0))/Math.sqrt(k);
+    for(let i=0;i<x.length;i++)x[i]+=v*cos(TAU*i*f/12000+k*k*.73)
+  }
+  return x
+}
+function readSound(x,fs,w){
+ const r=analyze(x,fs,w);
+ r.vowel=vowelFeatures(x,fs);
+ return r
+}
+
 // The same interface runs in WebKit and in the standalone instrument.
 function mount(root,embedded,env){
   const at=id=>root.querySelector("#"+id),set=(id,s)=>{at(id).textContent=s};
   const hide=(id,b)=>{at(id).hidden=b};
   const notice=s=>set("status",s);
-  const presetNames=["Original","No first","Turned fourth","No fifth"];
+  const presetNames=["Original","No first","Turned fourth","No fifth","Open","Round","Open"];
   const colors=["#7ee1c5","#ecc383","#bfaeff"];
   const book=restoreBook(embedded.memory||""),observe=sequence(embedded.inner),w=unpack(embedded.model);
-  let refs=[null,null];
+  let refs=[null,null],vowels=[null,null];
   try{
-    const levels=JSON.parse(embedded.memory).amplitudes;
+    const saved=JSON.parse(embedded.memory),levels=saved.amplitudes;
+    if(saved.version===1&&Array.isArray(saved.vowels)&&saved.vowels.length===2){
+      vowels=saved.vowels.map(x=>Array.isArray(x)&&x.length===13&&x.every(t=>Number.isFinite(t)&&abs(t)<10)?x:null)
+    }
     if(Array.isArray(levels)&&levels.length===2)refs=levels.map(a=>Array.isArray(a)&&a.length===5&&a.every(t=>Number.isFinite(t)&&abs(t)<=1.71)?a:null)
   }catch{}
   let a=null,source="",busy=false,generation=0,answering=false,run=0,hasSaved=!!embedded.memory,dirty=false;
@@ -447,18 +564,21 @@ function mount(root,embedded,env){
     at("bars").innerHTML=ok?a.levels.map((v,k)=>'<div>H'+(k+1)+'<i style="width:'+Math.min(100,v*65)+'%"></i>'+v.toFixed(3)+'</div>').join(""):"";
   }
   function report(){
-    if(!a||!a.ok)return "No usable reading. "+(a?a.reason:"");
+    if(!a||!a.ok)return a&&a.vowel?"Vowel shape available. Pitch and phase withheld.":"No usable reading. "+(a?a.reason:"");
     return source+" · "+a.hz.toFixed(1)+" Hz\nPhase B  "+pair(a.B)+"\nPhase C  "+pair(a.C)+"\nHarmonic 4 comparison  "+fourth()+"\nCorrection blend  "+correction()+"%"
   }
   function memory(){
-    const valid=!!a&&a.ok;
-    set("which",valid?source+" · "+a.hz.toFixed(1)+" Hz. Set this example or compare it against both.":"Choose a usable reading first.");
+    const voice=at("method").value==="vowel";
+    const valid=!!a&&(voice?!!a.vowel:a.ok);
+    set("lesson",voice?"Set A from Open at 126 Hz and B from Round. Then try Open at 153 Hz. The broad spectral shape stays similar.":"Set A from Original and B from Turn harmonic 4. Try Original again. The amplitudes alone barely change.");
+    set("which",valid?source+(a.ok?" · "+a.hz.toFixed(1)+" Hz":" · Vowel only")+". Set an example or compare it against both.":a&&a.vowel?"Only vowel shape is available. Switch the comparison above.":"Choose a usable reading first.");
     for(let i=0;i<2;i++){
-      const id="save"+"AB"[i];set(id,(book.sounds[i]?"Replace ":"Set sound ")+"AB"[i]);at(id).disabled=!valid||busy
+      const id="save"+"AB"[i];set(id,(book.sounds[i]||vowels[i]?"Replace ":"Set sound ")+"AB"[i]);at(id).disabled=!valid||busy
     }
-    let note="";const current=valid?compareSounds(book.sounds,a.vec):{why:"No comparison available."};
+    let note="";const current=valid?(voice?compareVowels(vowels,a.vowel):compareSounds(book.sounds,a.vec)):{why:"No comparison available."};
     set("result",current.why+(current.d?"\nDistance   A "+current.d[0].toFixed(3)+"  ·  B "+current.d[1].toFixed(3):""));
-    if(valid&&book.sounds.every(Boolean)&&refs.every(Boolean)){
+    if(voice&&valid)note="This measures the distribution of sound energy. Smaller distances are closer.";
+    if(!voice&&valid&&book.sounds.every(Boolean)&&refs.every(Boolean)){
       const d=refs.map(x=>distance(x,a.raw,5));
       note="Levels alone · "+(abs(d[0]-d[1])<.01?"too close to call.":"nearer "+"AB"[+(d[1]<d[0])]+".")+" Smaller distances are closer."
     }
@@ -471,7 +591,7 @@ function mount(root,embedded,env){
   function refresh(){
     generation++;set("answer","");
     ring();memory();set("report",report());
-    if(!a||!a.ok){set("explain","Use a steady, audible vowel. Harmonics 2 and 3 need enough strength in all three windows.");return}
+    if(!a||!a.ok){set("explain",a&&a.vowel?"The broader spectrum can still be compared under Learn. "+a.reason:"Use a steady, audible vowel. Harmonics 2 and 3 need enough strength in all three windows.");return}
     const text=[];
     if(a.levels[0]<.025)text.push("The first harmonic is very weak. The repeating pattern and the second harmonic’s phase advance still give a pitch estimate.");
     else text.push("The three windows span "+a.spread.toFixed(1)+" cents in pitch. A semitone is 100 cents.");
@@ -488,15 +608,15 @@ function mount(root,embedded,env){
   function example(){
     if(busy)return;
     const id=Number(at("preset").value);
-    source="Demo · "+presetNames[id];a=analyze(probe(id),12000,w);notice("");refresh()
+    source="Demo · "+presetNames[id];a=readSound(id<4?probe(id):syntheticVowel(id),12000,w);notice("");refresh()
   }
-  at("preset").onchange=example;
+  at("preset").onchange=example;at("method").onchange=()=>{notice("");memory()};
   at("again").onclick=()=>tab(0);
   for(let i=0;i<2;i++){
     const name="AB"[i];
     at("save"+name).onclick=()=>{
-      if(!a||!a.ok||busy)return;
-      refs[i]=a.raw.slice(0,5);book.sounds[i]=a.vec.slice();dirty=true;memory();notice("Sound "+name+" set. Try a fresh reading.")
+      if(!a||busy||(at("method").value==="vowel"?!a.vowel:!a.ok))return;
+      refs[i]=a.ok?a.raw.slice(0,5):null;book.sounds[i]=a.ok?a.vec.slice():null;vowels[i]=a.vowel?a.vowel.slice():null;dirty=true;memory();notice("Sound "+name+" set. Try a fresh reading.")
     };
     at("key"+name).onclick=()=>{const y=observe(book,i);dirty=true;memory();notice("Guessed "+"AB"[y]+" · "+(i===y?"correct":"observed "+name))}
   }
@@ -512,15 +632,15 @@ function mount(root,embedded,env){
     at("delete").disabled=true;
     try{
       if(env.storage)await env.store("");
-      Object.assign(book,emptyBook());refs=[null,null];hasSaved=false;dirty=false;
+      Object.assign(book,emptyBook());refs=[null,null];vowels=[null,null];hasSaved=false;dirty=false;
       at("question").value="";hide("confirm",true);at("preset").value="0";example();notice("Examples, labels and saved memory erased.")
     }catch{notice("Could not clear storage. Please try again.")}
     finally{at("delete").disabled=false}
   };
   at("keep").onclick=async()=>{
-    const str=JSON.stringify({...book,amplitudes:refs});
+    const str=JSON.stringify({...book,amplitudes:refs,vowels});
     at("keep").disabled=true;
-    try{await env.store(str);hasSaved=true;dirty=str!==JSON.stringify({...book,amplitudes:refs});memory();notice("Numeric memory saved here.")}
+    try{await env.store(str);hasSaved=true;dirty=str!==JSON.stringify({...book,amplitudes:refs,vowels});memory();notice("Numeric memory saved here.")}
     catch{notice("Storage unavailable. This session still works.")}
     finally{at("keep").disabled=false}
   };
@@ -536,7 +656,7 @@ function mount(root,embedded,env){
     try{
       const data=await env.record(()=>{if(run===token)notice("Recording now…")});
       if(run!==token)return;
-      a=analyze(data.x,data.fs,w);notice(a.ok?"":a.reason)
+      a=readSound(data.x,data.fs,w);if(!a.ok&&a.vowel)at("method").value="vowel";notice(a.ok?"":a.vowel?"Vowel shape available under Learn. Pitch and phase withheld.":a.reason)
     }catch(e){if(run===token)notice(e&&e.message||"Check microphone permission and try again.")}
     finally{if(run===token){recording(false);refresh()}}
   }
