@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Inner AI · Matrix.ai</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0a1012;--panel:#111a1d;--line:#2c393d;--paper:#eef3ed;--soft:#aab8ba;--mint:#a7f4ce;--gold:#ffce85;--blue:#8fcaff;--rose:#ffa7a2;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--base);color:var(--paper);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:0 auto;padding:22px 0 42px}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.04;font-weight:550;letter-spacing:-.05em}
+h2{font-size:1.06rem;font-weight:550;letter-spacing:-.02em}
+.small,small,label{font-size:.875rem;color:var(--soft)}
+.mono,code{font-family:var(--mono)}
+.cap{font:500 .78rem/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.top,.row,.brand,.controls,.bar,.seg{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.bar{justify-content:space-between}
+.brand{font-size:1.08rem;font-weight:650;letter-spacing:-.03em;gap:9px}
+.sigil{width:26px;height:24px;position:relative}
+.sigil i{position:absolute;width:15px;height:15px;border:1.4px solid var(--mint);border-radius:50%;left:5px}
+.sigil i:nth-child(2){left:0;top:8px}.sigil i:last-child{left:10px;top:8px}
+.top{border-bottom:1px solid var(--line);padding-bottom:16px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:27px 0 23px}
+.intro p{max-width:530px;color:var(--soft);margin-top:8px}
+button,input,select{font:inherit;color:inherit;background:#182327;border:1px solid #3a4a4e;border-radius:9px;min-height:44px;padding:8px 13px;max-width:100%}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled,select:disabled{opacity:.42;cursor:default}
+.primary,button[aria-pressed=true]{color:#10251c;background:var(--mint);border-color:var(--mint);font-weight:600}
+.seg{gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px}
+.seg button{font-size:.9375rem;border:0;background:transparent;min-height:39px}
+.seg [aria-pressed=true]{background:#263537;color:var(--paper)}
+.config{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-bottom:14px}
+label{display:grid;gap:5px;min-width:0}select,input{font-size:1rem;min-width:0;width:100%;color:var(--paper)}
+input{font-family:var(--mono);letter-spacing:.045em}
+#customBox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;margin:16px 0}
+#customBox .bar{grid-column:1/-1}
+[hidden]{display:none!important}
+.instrument{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.dial{position:relative;display:grid;align-content:center;justify-items:center;padding:18px 12px;border-right:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#1b3030 0%,#101b1e 69%)}
+#phase{display:block;width:min(100%,348px);height:auto;overflow:visible}
+#phase text{font-family:var(--mono)}
+.right{padding:21px 24px;display:grid;min-width:0;gap:16px}
+.lanes{display:grid;gap:14px}
+.lane .bar{gap:6px;margin-bottom:6px;font-size:.88rem}
+.lane b{font:600 .94rem var(--mono)}.lane span{font-family:var(--mono);color:var(--soft);font-size:.81rem}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.strip i{display:flex;align-items:center;justify-content:center;min-height:30px;font:500 .9rem var(--mono);font-style:normal;border-radius:4px;color:#b9c9cc;background:#233034}
+.strip i.one{color:#0a191b;background:var(--color)}
+.strip i.empty{color:#60757b;background:#172226}
+#queue i{min-height:21px;font-size:.8rem}
+#queue i.arrived{color:var(--gold);background:#49381f}
+#queue i.ready{color:var(--mint);background:#214036}
+#queueWrap,.scores{border-top:1px solid var(--line);padding-top:15px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.val{letter-spacing:-.045em;font-size:clamp(1.34rem,3vw,2rem);line-height:1.35;font-weight:550}
+#accuracy{color:var(--mint)}
+#msg{min-height:1.5em;color:var(--soft);font-size:.9rem}
+.controls{margin:16px 0 10px;gap:8px}
+.controls .primary{min-width:108px}
+#keypad{display:flex;align-items:center;gap:9px}
+#keypad button{font:600 1.4rem var(--mono);padding-inline:26px}
+#progress{height:4px;overflow:hidden;background:#233034;border-radius:10px;margin-bottom:14px}
+#fill{height:100%;width:0;background:var(--mint)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.readout section{min-width:0}
+.readout h2{margin-bottom:10px}
+.record,.metric{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:9px 0;font-size:.9rem}
+.record{font-family:var(--mono);font-size:.85rem}
+.metric strong{font:500 1rem var(--mono)}
+details{margin-top:20px;padding:16px 0;border-top:1px solid var(--line)}
+summary{font-weight:550}
+details p{max-width:76ch;color:var(--soft);margin:10px 0 14px}
+#warning{padding:15px 0;color:var(--gold)}
+footer{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);font-size:.875rem;color:var(--soft)}
+@media(max-width:740px){
+main{width:min(94%,570px);padding-top:12px}
+.intro{margin:20px 0 15px}.intro p{font-size:.9375rem}
+.instrument,.readout{grid-template-columns:minmax(0,1fr)}
+.dial{border:0;border-bottom:1px solid var(--line);padding:11px 8px}#phase{max-width:231px}
+.right{gap:12px;padding:14px}.lanes{gap:10px}
+.config{grid-template-columns:1fr 1fr;gap:9px}.config label:first-child{grid-column:1/-1}
+select,button,input{padding:8px 9px}
+.strip{gap:3px}.strip i{min-height:24px}
+.controls{margin-top:10px}.controls button{flex:1}
+#keypad{width:100%}#keypad button{flex:1}
+.seg{width:100%}.seg button{flex:1}.val{font-size:1.42rem}
+#customBox{grid-template-columns:1fr}.cap{letter-spacing:.05em}
+}
+@media(max-width:370px){.top .cap{font-size:.73rem}.controls .primary{min-width:76px}.small{font-size:.82rem}.right{padding:12px 10px}.lane span{font-size:.76rem}select{font-size:.94rem}}
+</style></head>
+<body><main>
+<div class="top"><div class="brand"><span class="sigil" aria-hidden="true"><i></i><i></i><i></i></span>Matrix.ai</div><div class="cap">Offline &nbsp; / &nbsp; Free to use</div></div>
+<div class="intro"><div><h1>Inner AI</h1><p>Three loops predict the next bit. Change when the readings arrive and watch them return to beat order.</p></div>
+<div class="seg" role="group" aria-label="Input mode"><button id="modeRun" aria-pressed="true">Replay</button><button id="modeLive" aria-pressed="false">Your keys</button></div></div>
+<div id="config" class="config">
+<label>Input<select id="signal"><option value="clean">Periods 5, 6 and 7</option><option value="noise">10% bit flips</option><option value="random">Random bits</option><option value="outside">Period 8</option><option value="custom">Custom patterns</option></select></label>
+<label>Arrival order<select id="arrival"><option value="shuffle">Shuffled</option><option value="normal">In order</option><option value="hold">Hold beat 2</option></select></label>
+<label>Phase step<select id="harmonic"><option value="1">120° · h = 1</option><option value="2">240° · h = 2</option><option value="3">360° · h = 3</option></select></label>
+</div>
+<div id="customBox" hidden>
+<label>Offset 0<input id="w0" value="10010" inputmode="numeric" maxlength="24"></label>
+<label>Offset 5<input id="w5" value="110100" inputmode="numeric" maxlength="24"></label>
+<label>Offset 1<input id="w1" value="1001101" inputmode="numeric" maxlength="24"></label>
+<div class="bar"><span class="small">Enter 1 to 24 bits per loop. Periods above 7 can fail.</span><button id="apply">Apply patterns</button></div></div>
+<div id="warning" role="alert" hidden></div>
+<div class="instrument">
+<section class="dial"><div class="cap" id="dialTitle">Next ordered beat</div><svg id="phase" role="img" aria-label="Three-phase clock" viewBox="0 0 310 290"></svg><div id="order" class="small mono"></div></section>
+<section class="right">
+<div class="bar"><h2>Loop memory</h2><span class="cap">3 state bytes</span></div>
+<div id="lanes" class="lanes"></div>
+<div id="queueWrap"><div class="bar" style="margin-bottom:6px"><span class="small">Arrival buffer</span><span id="waiting" class="small mono"></span></div><div id="queue" class="strip"></div></div>
+<div class="scores"><div><div class="small" id="scoreLabel">After 36 beats</div><div class="val" id="accuracy"></div></div><div><div class="small">Ordered beats</div><div class="val" id="count"></div></div></div>
+</section></div>
+<div class="controls"><button id="play" class="primary">Play</button><button id="step">Step</button><button id="end">Finish run</button><button id="release" hidden>Release beat 2</button><div id="keypad" hidden><span>Enter bit</span><button id="zero">0</button><button id="one">1</button></div><button id="clear">Reset</button></div>
+<div id="progress"><div id="fill"></div></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<div class="readout"><section><h2>Latest activity</h2><div id="history"></div></section>
+<section><h2>Prediction check</h2><div id="scores"></div><div class="small" id="basis"></div></section></div>
+<details><summary>What does each loop learn?</summary>
+<p>On every third beat, a loop sees one bit. It keeps an index into 232 possible patterns. Each represents a repeating binary word of at most seven bits in one particular position. Its forecast is made from the old index. The latest bit then selects a new index whose ending matches as much recent history as possible.</p>
+<p>The three offsets 0, 1 and 5 come from Andrei Ursachi’s <em>Prime Harmonics and the Riemann Hypothesis</em>, edition 2.3, SH3 and SH6. At 120°, they mark 0°, 120° and 240°. We advance the reference until each phase reaches zero. The resulting order is 0, 5, 1. This predictor is a new application of the spacing. It does not evaluate prime sums.</p>
+<p>Replay uses labeled events. The amber squares wait for an earlier reading from their own loop. Green squares have a result ready for ordered release. A missing beat stalls output. The ring forecasts the next unreleased beat. Each row shows the last 12 released bits in that loop. The period is the current guess. The state number identifies its pattern. A loop can run ahead inside the buffer.</p>
+<p>Test your own keys by repeating 100 or 01. The first 36 inputs are the learning window for the guarantee. Scores in key mode include every tap. Reset clears the sequence. Closing this page discards all inputs. There is no network connection or background storage.</p>
+</details>
+<details><summary>Checks and limits</summary>
+<p>Run the local checks to regenerate the transition table, try every starting state against every legal window and compare shuffled arrivals with ordered processing. The 464-byte table is fixed. The display, event buffer and log require additional memory.</p>
+<p>Clean replay uses 10010, 110100 and 1001101. The noisy and random trials flip each bit with probabilities 0.1 and 0.5 using seed 163. Eight-beat mode uses 00000001 for each loop. Arrival blocks are at most 12 events. Try holding beat 2 to see why a missing label cannot simply be skipped.</p>
+<div class="row"><button id="check">Run checks</button><button id="csv">Save ordered CSV</button></div><p role="status" id="testMsg"></p>
+</details>
+<footer>Matrix.ai &nbsp; / &nbsp; Inner AI 0.1 &nbsp; · &nbsp; Andrei Ursachi &nbsp; · &nbsp; Local binary prediction</footer>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+</main><script>
+"use strict";
+
+function makeTable(maxP=7) {
+  const width = 2*maxP-2;
+  const windows = new Map(), shorter = new Map();
+  let shortConflict = null, words = 0;
+  for(let p=1;p<=maxP;++p) {
+    for(let i=0;i<2**p;i++) {
+      const word = i.toString(2).padStart(p,"0");
+      const cycle = word.repeat(width+1);
+      const h=cycle.slice(0,width), next=+cycle[width];
+      const short=h.slice(0,-1);
+      if(shorter.has(short) && shorter.get(short).next!==+h[width-1]) {
+        shortConflict = [shorter.get(short).word,word,short];
+      }
+      shorter.set(short,{word,next:+h[width-1]});
+      if(windows.has(h) && windows.get(h).next!==next) throw Error("Double continuation");
+      if(!windows.has(h)) windows.set(h,{p,word,h,next});
+      words++;
+    }
+  }
+  const bank=Array.from(windows.values()).sort((a,b)=>a.next-b.next || a.p-b.p || (a.h<b.h?-1:a.h>b.h?1:0));
+  const table=[];
+  for(const entry of bank) {
+    for(let bit=0;bit<=1;bit++) {
+      const tail=entry.h.slice(1)+bit;
+      let best=-1, idx=-1;
+      for(let j=0;j<bank.length;j++) {
+        const candidate=bank[j];
+        let k=0;
+        while(k<width && candidate.h[width-k-1]===tail[width-k-1]) k++;
+        if(k>best || (k===best && candidate.p < bank[idx].p)) {
+          best=k; idx=j;
+        }
+      }
+      table.push(idx);
+    }
+  }
+  return {bank,table,shortConflict,words};
+}
+// Matrix.ai | Ancient AI. All three numbers in the queue are bytes.
+// One-byte reference: three base-five counters, centered on 2.
+function guess1(s) { return Number(s % 5 > 2); }
+function learn1(s, x) {
+  const vote = Math.max(0, Math.min(4, s % 5 + 2*x - 1));
+  return Math.floor(s/5) + 25*vote;
+}
+
+const move = new Uint8Array([0,54,117,75,3,90,118,15,120,99,6,59,8,30,9,23,121,70,124,195,126,25,12,70,127,5,129,122,18,28,20,35,135,42,137,4,11,62,13,78,128,94,130,110,19,32,21,39,136,45,138,52,27,58,29,62,31,66,33,70,34,74,36,78,38,82,40,5,43,94,44,98,46,122,48,106,49,110,51,114,142,14,144,59,147,67,149,16,152,17,153,83,155,131,157,91,159,132,162,133,164,123,166,134,168,115,169,26,56,58,173,28,60,62,177,30,64,66,181,32,68,70,185,2,72,74,189,35,76,78,193,37,80,82,197,39,84,5,201,41,88,90,205,42,92,94,209,1,96,98,213,45,100,122,217,47,104,106,221,4,108,110,225,50,112,114,229,52,53,14,170,143,57,59,174,22,61,15,178,146,65,67,182,23,69,16,186,150,73,75,190,24,77,17,194,119,81,83,198,25,85,131,202,156,89,7,206,139,93,132,210,160,97,99,214,10,101,133,218,163,105,123,222,141,109,134,226,167,113,115,230,116,230,116,209,1,185,2,137,4,194,119,127,5,89,7,214,10,129,122,164,123,225,125,142,14,149,16,155,131,162,133,174,22,190,24,206,139,222,141,118,15,152,17,159,132,166,134,9,23,126,25,214,140,169,26,18,28,8,30,19,32,20,35,193,37,21,39,201,41,135,42,136,45,217,47,225,50,138,52,170,143,174,145,178,146,9,148,186,150,190,151,126,154,202,156,206,158,210,160,214,161,218,163,222,165,226,167,0,54,169,171,27,58,18,175,11,62,8,179,31,66,19,183,121,70,185,187,34,74,20,191,13,78,124,195,38,82,21,199,127,86,201,203,3,90,135,207,128,94,209,211,44,98,136,215,129,102,217,219,48,106,137,223,130,110,225,227,51,114,138,231,142,55,170,172,144,59,174,176,118,63,178,180,147,67,9,184,149,71,186,188,117,75,190,192,152,79,194,196,153,83,126,200,155,87,202,204,157,91,206,208,159,95,210,212,120,99,214,216,162,103,218,220,164,107,222,224,166,111,226,228,168,115]);
+// Three mutable bytes. No external clock. Entries are in next-use order.
+function guess(q) { return Number(q[0] >= 116); }
+function learn(q,x) {
+  if (x!==0 && x!==1) return false;
+  const next=move[q[0]*2+x];
+  q[0]=q[1]; q[1]=q[2]; q[2]=next;
+  return true;
+}
+// In lab mode h=2 reverses the relative rotation. Multiples of 3 collapse the slots.
+function slotOf(d,h=1) {
+  if(![0,1,5].includes(d) || !Number.isSafeInteger(h) || h<1 || h%3===0) throw RangeError("Phase collision or bad label");
+  return (3-(h%3)*d%3)%3;
+}
+function sequence(h=1) {
+  return [0,1,5].sort((a,b)=>slotOf(a,h)-slotOf(b,h));
+}
+class Harmony {
+  constructor(h=1) {
+    this.order=sequence(h);
+    this.h=h;
+    this.q=new Uint8Array(3);
+    this.at=[0,0,0];
+    this.head=0;
+    this.wait=new Map();
+  }
+  accept(r,d,x) {
+    if(!Number.isSafeInteger(r) || r<0 || r>3e12 || !this.order.includes(d) || (x!==0 && x!==1))
+       return {status:"invalid",out:[]};
+    const i=slotOf(d,this.h), t=3*r+i;
+    if(t<this.head) return {status:"stale",out:[]};
+    if(t-this.head>=12) return {status:"retry",out:[]};
+    if(this.wait.has(t)) return {status:this.wait.get(t).x===x?"duplicate":"conflict",out:[]};
+    this.wait.set(t,{r,d,x,t});
+    // A faster phase can process new inputs while another is missing.
+    // Only that same phase's prior state can influence the prediction.
+    while(this.wait.has(3*this.at[i]+i)) {
+      const row=this.wait.get(3*this.at[i]+i);
+      row.y=Number(this.q[i]>=116);
+      this.q[i]=move[2*this.q[i]+row.x];
+      row.after=this.q[i];
+      this.at[i]++;
+    }
+    const out=[];
+    while(this.wait.has(this.head) && this.wait.get(this.head).y!==undefined) {
+      out.push(this.wait.get(this.head));
+      this.wait.delete(this.head++);
+    }
+    return {status:"accepted",out};
+  }
+}
+function randomSource(seed) {
+  let s=seed>>>0;
+  return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
+}
+function shuffledBlocks(rows,rand,width=12) {
+  const arr=rows.slice();
+  for(let i=0;i<arr.length;i+=width) {
+    for(let j=Math.min(arr.length,i+width)-1;j>i;j--) {
+      const k=i+Math.floor(rand()*(j-i+1)); [arr[j],arr[k]]=[arr[k],arr[j]];
+    }
+  }
+  return arr;
+}
+const demo={0:"10010",5:"110100",1:"1001101"};
+function packets(n,words=demo,h=1,noise=0,seed=163) {
+  const rand=randomSource(seed), order=sequence(h);
+  return Array.from({length:n},(_,t)=>{
+    const r=Math.floor(t/3), d=order[t%3], w=words[d];
+    return {r,d,x:Number(w[r%w.length]) ^ Number(rand()<noise)};
+  });
+}
+function scoreStream(rows,warm=36) {
+  let q=new Uint8Array(3), s=62, n=0, right=0, simple=0, lag=0, lag21=0;
+  for(let t=0;t<rows.length;t++) {
+    const x=rows[t].x, y=guess(q);
+    if(t>=warm) {
+      right+=Number(y===x); simple+=Number(guess1(s)===x);
+      lag+=Number(rows[t-3].x===x); lag21+=Number(rows[t-21].x===x);
+      n++;
+    }
+    learn(q,x); s=learn1(s,x);
+  }
+  return {n,right,simple,lag,lag21};
+}
+function testCore() {
+  const check=(v,s)=>{if(!v) throw Error(s);};
+  const {bank,table,shortConflict,words}=makeTable();
+  check(bank.length===232 && words===254 && shortConflict!==null, "Phase count");
+  check(move.length===464 && new Set(table).size===232, "Table coverage");
+  for(let i=0;i<232;i++){
+    const row=bank[i];
+    check(guess([i,0,0])===row.next, "Readout");
+    for(let x=0;x<=1;x++){
+      const target=row.h.slice(1)+x, q=new Uint8Array([i,6,9]);
+      learn(q,x);
+      check(q[0]===6 && q[1]===9 && q[2]===table[2*i+x], "Rotation");
+      const best=bank[q[2]];
+      let matched=12;
+      while(matched>0 && !best.h.endsWith(target.slice(-matched))) matched--;
+      check(matched>0 && !bank.some(z=>matched<12 && z.h.endsWith(target.slice(-matched-1))),"Suffix");
+      if(x===row.next) check(matched===12, "Legal continuation");
+    }
+  }
+  for(let s=0; s<125; ++s) for(let x=0;x<2;++x) {
+    const a=s%5, b=Math.floor(s/5)%5, c=Math.floor(s/25);
+    const v=(x===1 ? Math.min(a+1,4) : Math.max(a-1,0));
+    check(guess1(s)===Number(a>2) && learn1(s,x)===b+5*c+25*v, "Counter transition");
+  }
+  const q = new Uint8Array([1,2,3]);
+  check(!learn(q,9) && q.join()==="1,2,3","Cancel");
+  let pairs=0, syncErrors=0;
+  for(let i=0;i<232;i++) for(let j=0;j<232;j++) {
+    let v=i;
+    for(const c of bank[j].h) v=move[2*v+Number(c)];
+    if(v!==j) syncErrors++;
+    pairs++;
+  }
+  check(syncErrors===0,"Synchronisation");
+  return {words, phases:bank.length, pairs, syncErrors, streams:bank.length**3, shortConflict};
+}
+function testAsync(seeds=100) {
+  function check(v,msg) {if(!v) throw Error(msg);}
+  let accepted=0, peak=0, runs=0, naiveRight=0, cleanTotal=0;
+  let collision=false;
+  try {new Harmony(3);}catch(e){collision=e instanceof RangeError;}
+  check(collision && sequence(1).join()==="0,5,1" && sequence(2).join()==="0,1,5","Orders");
+  const guard = new Harmony();
+  const status=(r,d,x)=>guard.accept(r,d,x).status;
+  check(status(1,0,1)==="accepted" && guard.at[0]===0, "In-lane gap");
+  check(status(1,0,1)==="duplicate" && status(1,0,0)==="conflict", "Repeated");
+  check(status(4,0,0)==="retry" && status(-1,5,1)==="invalid" && status(0,3,1)==="invalid" && status(0,5,9)==="invalid","Rejected");
+  check(status(0,5,1)==="accepted" && guard.at[1]===1 && guard.head===0,"Independent advance");
+  let batch=guard.accept(0,0,0);
+  check(batch.out.length===2 && guard.at[0]===2 && guard.head===2,"Local catch-up");
+  check(status(0,0,0)==="stale" && status(0,1,0)==="accepted" && guard.head===4,"Recovery");
+  for(let h of [1,2]) for(let seed=1;seed<=seeds;seed++) {
+    const rows=packets(666,demo,h,[0,.1,.5][(seed-1)%3],seed);
+    const delivered=shuffledBlocks(rows,randomSource(12000+seed));
+    const a=new Harmony(h), q=new Uint8Array(3);
+    let pos=0;
+    for(const input of delivered) {
+      const result=a.accept(input.r,input.d,input.x);
+      check(result.status==="accepted", "Unexpected rejection");
+      peak=Math.max(peak,a.wait.size);
+      for(const row of result.out) {
+        const ref=rows[pos];
+        check(row.t===pos && row.x===ref.x && row.d===ref.d && row.r===ref.r,"Ordering");
+        check(row.y===guess(q),"Prediction mismatch");
+        if((seed-1)%3===0 && pos>=36) check(row.y===row.x,"Clean miss");
+        learn(q,ref.x);
+        check(row.after===q[2], "Phase state mismatch");
+        pos++;
+      }
+    }
+    check(pos===rows.length && a.wait.size===0 && a.q.join()===q.join(),"Flush");
+    if((seed-1)%3===0) {
+      const outOfOrder=scoreStream(delivered);
+      naiveRight+=outOfOrder.right; cleanTotal+=outOfOrder.n;
+    }
+    accepted+=pos; runs++;
+  }
+  return {runs,accepted,peak,naiveRight,cleanTotal};
+}
+function exampleResults() {
+  const clean=packets(666), long={0:"00000001",5:"00000001",1:"00000001"};
+  const s=clean.map(z=>z.x).join("").slice(0,630);
+  return {period:(s+s).indexOf(s,1),clean:scoreStream(clean),
+          noisy:scoreStream(packets(666,demo,1,.1)),random:scoreStream(packets(666,demo,1,.5)),
+          outside:scoreStream(packets(666,long))};
+}
+const $=id=>document.getElementById(id);
+const colors={0:"#a7f4ce",1:"#8fcaff",5:"#ffce85"};
+const bankUI=makeTable().bank;
+let live=false, timer=null, stream=[], cursor=0, net, history=[], log=[], correct=0, samples=0, lag3=0, lag21=0;
+let serial, mismatch=0, held=null, halted=false, words={...demo}, released, trace, itemCount=0;
+function note(msg){$("msg").textContent=msg;}
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";}
+function setLog(line){log.unshift(line);log.length=Math.min(5,log.length);}
+function stopWith(msg){
+  pause(); halted=true; $("warning").hidden=false;$("warning").textContent=msg;
+}
+function reset(){
+  pause();halted=false;$("warning").hidden=true;
+  const h=live?1:Number($("harmonic").value);
+  net=new Harmony(h===3?1:h);
+  serial=new Uint8Array(3);
+  history=[];log=[];cursor=0;correct=0;samples=0;lag3=0;lag21=0;mismatch=0;held=null;itemCount=0;
+  released={0:0,1:0,5:0};trace={0:"",1:"",5:""};
+  $("modeRun").setAttribute("aria-pressed",String(!live));
+  $("modeLive").setAttribute("aria-pressed",String(live));
+  $("config").hidden=live; $("keypad").hidden=!live;
+  for(const id of ["play","step","end","queueWrap","progress"]) $(id).hidden=live;
+  $("customBox").hidden=live||$("signal").value!=="custom";
+  $("scoreLabel").textContent=live?"All keys":"After 36 beats";
+  if(h===3){
+    stream=[];stopWith("All three offsets coincide at 360°. Select 120° or 240° to restore three distinct slots.");
+    note("The scheduler has stopped before accepting a reading.");
+  } else if(live){
+    stream=[];note("Repeat 1, 0, 0 or try your own rhythm. The ring guesses before each key.");
+  } else {
+    const sig=$("signal").value, arrival=$("arrival").value;
+    const patterns=sig==="outside"?{0:"00000001",1:"00000001",5:"00000001"}:sig==="custom"?words:demo;
+    const rows=packets(666,patterns,h,sig==="noise" ? 0.1 : sig==="random" ? 0.5 : 0);
+    stream=arrival==="shuffle"?shuffledBlocks(rows,randomSource(12001)):rows;
+    if(arrival==="hold")held=stream.splice(1,1)[0];
+    note(held?"Beat 2 will be withheld. Watch the other loops process their own readings.":"Press Play to follow individual arrivals or Finish run to score 630 predictions.");
+  }
+  render();
+}
+function consume(z){
+  const res=net.accept(z.r,z.d,z.x);
+  if(res.status==="retry"){pause();return false;}
+  if(res.status!=="accepted"){stopWith("Rejected event. Reset to start a new trial.");return false;}
+  itemCount++;
+  const b=3*z.r+slotOf(z.d,net.h)+1;
+  for(const u of res.out){
+    if(u.y!==guess(serial) || history.length!==u.t) mismatch++;
+    learn(serial,u.x);
+    if(u.after!==serial[2])mismatch++;
+    if(live||u.t>=36){
+      correct+=Number(u.y===u.x);samples++;
+      if(u.t>=3)lag3+=Number(u.x===history[u.t-3].x);
+      if(u.t>=21)lag21+=Number(u.x===history[u.t-21].x);
+    }
+    history.push(u);released[u.d]=u.after;
+    trace[u.d]=(trace[u.d]+u.x).slice(-12);
+  }
+  if(live)setLog("Beat "+b+"  ·  guessed "+res.out[0].y+"  ·  key "+z.x);
+  else setLog("Beat "+b+"  ·  D"+z.d+"  ·  "+res.out.length+" released");
+  return true;
+}
+function next(draw=true){
+  if(halted || live)return false;
+  if(cursor>=stream.length || (held&&cursor>=12)) {
+    pause(); if(draw)render(); return false;
+  }
+  if(!consume(stream[cursor])){
+    if(!halted)note("Waiting for the missing beat. The buffer is full.");
+    if(draw)render();return false;
+  }
+  cursor++;
+  if(held&&cursor>=12 || cursor===stream.length) pause();
+  if(draw)render();return true;
+}
+function inputKey(x){
+  if(!live||halted)return;
+  consume({r:Math.floor(net.head/3),d:net.order[net.head%3],x});
+  note("Last guess "+history[history.length-1].y+" · entered "+x+" · "+(history[history.length-1].y===x?"correct":"miss"));
+  render();
+}
+function clock(d,done) {
+  function pt(angle,r){let f=angle*Math.PI/180;return [155+r*Math.sin(f),143-r*Math.cos(f)];}
+  let s='<circle cx="155" cy="143" r="112" fill="none" stroke="#385052"/>';
+  for(let i=0;i<60;i++){
+    const start=pt(6*i,i%5?99:94),end=pt(6*i,104);
+    s+='<line x1="'+start[0]+'" y1="'+start[1]+'" x2="'+end[0]+'" y2="'+end[1]+'" stroke="'+(i%5?"#496062":"#90a4a4")+'" stroke-width="1.5"/>';
+  }
+  if(halted) s+='<rect x="101" y="12" width="108" height="38" rx="19" fill="#101b1e" stroke="#ffce85"/><text x="155" y="36" text-anchor="middle" fill="#ffce85" font-size="16">D0 D1 D5</text>';
+  for(const j of (halted?[]:[0,1,2])){
+    const id=net.order[j],active=id===d&&!done&&!halted;
+    const [x,y]=pt(j*120,112);
+    if(active) s+='<circle cx="'+x+'" cy="'+y+'" r="26" fill="'+colors[id]+'" opacity=".15"/>';
+    s+='<circle cx="'+x+'" cy="'+y+'" r="18" stroke="'+colors[id]+'" fill="'+(active?colors[id]:"#101b1e")+'"/>';
+    s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="'+(active?"#0a1616":colors[id])+'" font-size="16">D'+id+'</text>';
+  }
+  const main=halted?"×":done?"✓":String(Number(released[d]>=116));
+  s+='<g text-anchor="middle"><text x="155" y="106" fill="#afbec1" font-size="15">'+(halted?"COLLISION":done?"COMPLETE":"FORECAST")+'</text><text x="155" y="174" font-size="74" fill="'+(halted?"#ffce85":done?"#a7f4ce":colors[d])+'">'+main+'</text>';
+  s+='<text x="155" y="200" font-size="15" fill="#afbec1">'+(halted?"STOP":done?"666 BEATS":"BEAT "+(net.head+1))+'</text></g>';
+  $("phase").innerHTML=s;
+  $("phase").setAttribute("aria-label",halted?"Phase collision":done?"Complete":"Beat "+(net.head+1)+", offset "+d+", prediction "+main);
+}
+
+function render(){
+  const done=!live&&net.head===666, blocked=!!held&&cursor>=12, d=net.order[net.head%3];
+  clock(d,done);
+  $("order").textContent=halted?"D0 · D1 · D5 coincide":net.order.map(v=>"D"+v).join("  /  ");
+  $("dialTitle").textContent=done?"Replay finished":halted?"Phase check":"Next ordered beat";
+  $("lanes").innerHTML=net.order.map(id=>{
+    const bits=trace[id].padStart(12,"·");
+    return '<div class="lane" style="--color:'+colors[id]+'"><div class="bar"><b style="color:var(--color)">D'+id+'</b><span>state '+released[id]+' · period '+(trace[id]?bankUI[released[id]].p:"–")+'</span></div><div class="strip" aria-label="Recent bits '+bits+'">'+
+      Array.from(bits,b=>'<i class="'+(b==="1"?"one":b==="·"?"empty":"")+'">'+b+'</i>').join("")+'</div></div>';
+  }).join("");
+  $("queue").innerHTML=Array.from({length:12},(_,j)=>{
+    const row=net.wait.get(net.head+j);
+    return row?'<i class="'+(row.y===undefined?"arrived":"ready")+'">'+row.x+'</i>':'<i class="empty">·</i>';
+  }).join("");
+  $("waiting").textContent=net.wait.size+" / 12";
+  $("accuracy").textContent=samples?correct+" / "+samples:"—";
+  $("count").textContent=net.head+(live?"":" / 666");
+  $("fill").style.width=(net.head/666*100)+"%";
+  $("history").innerHTML=log.length?log.map(l=>'<div class="record">'+l+'</div>').join(""):'<p class="small">No inputs yet.</p>';
+  const pct=(hits,n)=>n? (100*hits/n).toFixed(1)+"%":"—";
+  const values=[["Three loops",pct(correct,samples)],["Copy 3 beats back",pct(lag3,live?Math.max(0,samples-3):samples)],["Copy 21 beats back",pct(lag21,live?Math.max(0,samples-21):samples)],["Ordered replay differences",mismatch]];
+  $("scores").innerHTML=values.map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+v+'</strong></div>').join("");
+  $("basis").textContent=live?"Copy scores start once enough keys exist.":"Same released bits, starting with beat 37. The replay check compares predictions and state updates.";
+  $("release").hidden=live||!held||halted;
+  $("csv").disabled=history.length===0;
+  for(const id of ["play","step","end"]) $(id).disabled=done||blocked||halted;
+  if(done)note("Complete. "+correct+" correct out of 630 scored. "+mismatch+" differences from ordered processing.");
+  else if(blocked)note("Beat 2 is missing. Release it to resume ordered output. Other loops have advanced.");
+  else if(!live&&!halted&&itemCount>0)note(itemCount+" received · "+net.head+" released · "+(net.head<36?(36-net.head)+" learning beats left":samples+" predictions scored"));
+}
+$("modeLive").onclick=()=>{live=true;reset();};
+$("modeRun").onclick=()=>{live=false;reset();};
+for(const id of ["signal","arrival","harmonic"]) $(id).onchange=reset;
+$("apply").onclick=()=>{
+  const edited={};
+  for(const d of [0,5,1]){
+    const value=$("w"+d).value;
+    if(!/^[01]{1,24}$/.test(value)){pause();note("Each pattern needs 1 to 24 zeros or ones.");$("w"+d).focus();return;}
+    edited[d]=value;
+  }
+  words=edited;reset();
+};
+$("play").onclick=()=>{
+  if(timer!==null){pause();return;}
+  $("play").textContent="Pause";timer=setInterval(()=>next(true),115);next(true);
+};
+$("step").onclick=()=>{pause();next(true);};
+$("release").onclick=()=>{pause();if(!held)return;if(consume(held)) held=null;render();};
+$("end").onclick=()=>{pause();while(next(false)){}render();};
+$("clear").onclick=reset;
+$("one").onclick=()=>inputKey(1);$("zero").onclick=()=>inputKey(0);
+document.addEventListener("keydown",ev=>{
+  if(!live || ev.repeat||ev.ctrlKey||ev.altKey||ev.metaKey||!["0","1"].includes(ev.key))return;
+  ev.preventDefault();inputKey(Number(ev.key));
+});
+$("check").onclick=()=>{
+  pause();
+  try{
+    const c=testCore(), a=testAsync(10);
+    $("testMsg").textContent=c.pairs.toLocaleString("en-US")+" starting state and target pairs passed. "+a.accepted.toLocaleString("en-US")+" shuffled packets matched ordered execution.";
+  }catch(e){$("testMsg").textContent="Check failed. "+e.message;}
+};
+$("csv").onclick=()=>{
+  const csv=["beat,round_zero_based,offset,actual,predicted,correct,state_after,scored",...history.map(u=>[u.t+1,u.r,u.d,u.x,u.y,Number(u.x===u.y),u.after,Number(live||u.t>=36)].join(","))].join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="Inner-AI.csv";
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+reset();
+
+</script></body></html>
