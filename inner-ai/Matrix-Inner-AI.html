@@ -93,11 +93,11 @@ select,button,input{padding:8px 9px}
 </style></head>
 <body><main>
 <div class="top"><div class="brand"><span class="sigil" aria-hidden="true"><i></i><i></i><i></i></span>Matrix.ai</div><div class="cap">Offline &nbsp; / &nbsp; Free to use</div></div>
-<div class="intro"><div><h1>Inner AI</h1><p>Three loops predict the next bit. Change when the readings arrive and watch them return to beat order.</p></div>
+<div class="intro"><div><h1>Inner AI</h1><p>Three loops predict the next bit. Recover the beat order from noisy phases, then check whether the right loop made each forecast.</p></div>
 <div class="seg" role="group" aria-label="Input mode"><button id="modeRun" aria-pressed="true">Replay</button><button id="modeLive" aria-pressed="false">Your keys</button></div></div>
 <div id="config" class="config">
 <label>Input<select id="signal"><option value="clean">Periods 5, 6 and 7</option><option value="noise">10% bit flips</option><option value="random">Random bits</option><option value="outside">Period 8</option><option value="custom">Custom patterns</option></select></label>
-<label>Arrival order<select id="arrival"><option value="shuffle">Shuffled</option><option value="normal">In order</option><option value="hold">Hold beat 2</option></select></label>
+<label>Delivery<select id="arrival"><option value="phase">Phase lock</option><option value="false">Wrong anchor</option><option value="shuffle">Shuffled tags</option><option value="normal">In order</option><option value="hold">Hold beat 2</option></select></label>
 <label>Phase step<select id="harmonic"><option value="1">120° · h = 1</option><option value="2">240° · h = 2</option><option value="3">360° · h = 3</option></select></label>
 </div>
 <div id="customBox" hidden>
@@ -111,7 +111,7 @@ select,button,input{padding:8px 9px}
 <section class="right">
 <div class="bar"><h2>Loop memory</h2><span class="cap">3 state bytes</span></div>
 <div id="lanes" class="lanes"></div>
-<div id="queueWrap"><div class="bar" style="margin-bottom:6px"><span class="small">Arrival buffer</span><span id="waiting" class="small mono"></span></div><div id="queue" class="strip"></div></div>
+<div id="queueWrap"><div class="bar" style="margin-bottom:6px"><span id="bufferTitle" class="small">Arrival buffer</span><span id="waiting" class="small mono"></span></div><div id="queue" class="strip"></div><div style="margin-top:8px" id="phaseStats" class="small mono" aria-live="off"></div></div>
 <div class="scores"><div><div class="small" id="scoreLabel">After 36 beats</div><div class="val" id="accuracy"></div></div><div><div class="small">Ordered beats</div><div class="val" id="count"></div></div></div>
 </section></div>
 <div class="controls"><button id="play" class="primary">Play</button><button id="step">Step</button><button id="end">Finish run</button><button id="release" hidden>Release beat 2</button><div id="keypad" hidden><span>Enter bit</span><button id="zero">0</button><button id="one">1</button></div><button id="clear">Reset</button></div>
@@ -122,12 +122,14 @@ select,button,input{padding:8px 9px}
 <details><summary>What does each loop learn?</summary>
 <p>On every third beat, a loop sees one bit. It keeps an index into 232 possible patterns. Each represents a repeating binary word of at most seven bits in one particular position. Its forecast is made from the old index. The latest bit then selects a new index whose ending matches as much recent history as possible.</p>
 <p>The three offsets 0, 1 and 5 come from Andrei Ursachi’s <em>Prime Harmonics and the Riemann Hypothesis</em>, edition 2.3, SH3 and SH6. At 120°, they mark 0°, 120° and 240°. We advance the reference until each phase reaches zero. The resulting order is 0, 5, 1. This predictor is a new application of the spacing. It does not evaluate prime sums.</p>
-<p>Replay uses labeled events. The amber squares wait for an earlier reading from their own loop. Green squares have a result ready for ordered release. A missing beat stalls output. The ring forecasts the next unreleased beat. Each row shows the last 12 released bits in that loop. The period is the current guess. The state number identifies its pattern. A loop can run ahead inside the buffer.</p>
+<p>With tagged delivery, the input supplies its offset and round. The amber squares wait for an earlier reading from their own loop. Green squares have a result ready for ordered release. A missing beat stalls output. The ring forecasts the next unreleased beat. Each row shows the last 12 released bits in that loop. The period is the current guess. The state number identifies its pattern. A loop can run ahead inside the buffer.</p>
+<p>Phase lock hides the offsets. Each packet still has a round number, a unique packet ID, a bit and an angle. Three packets complete a round. The receiver triples their angles, averages the resulting unit vectors and divides the direction by three. The last phase estimate resolves the 120° ambiguity. A loop’s bit never determines its label.</p>
+<p>The simulated starting angle is 18°. The clock advances 7° per round with up to 16° of measurement error. Phase lock starts at 0°. Wrong anchor starts at 120°. The second run can predict the entire cycle correctly while assigning every packet to the wrong loop. Only the evaluator can see the original labels. Phase recovery needs a starting reference and additional memory.</p>
 <p>Test your own keys by repeating 100 or 01. The first 36 inputs are the learning window for the guarantee. Scores in key mode include every tap. Reset clears the sequence. Closing this page discards all inputs. There is no network connection or background storage.</p>
 </details>
 <details><summary>Checks and limits</summary>
 <p>Run the local checks to regenerate the transition table, try every starting state against every legal window and compare shuffled arrivals with ordered processing. The 464-byte table is fixed. The display, event buffer and log require additional memory.</p>
-<p>Clean replay uses 10010, 110100 and 1001101. The noisy and random trials flip each bit with probabilities 0.1 and 0.5 using seed 163. Eight-beat mode uses 00000001 for each loop. Arrival blocks are at most 12 events. Try holding beat 2 to see why a missing label cannot simply be skipped.</p>
+<p>Clean replay uses 10010, 110100 and 1001101. The noisy and random trials flip each bit with probabilities 0.1 and 0.5 using seed 163. Period 8 uses 00000001 for each loop. Arrival blocks are at most 12 events. Try holding beat 2 to see why a missing label cannot simply be skipped.</p>
 <div class="row"><button id="check">Run checks</button><button id="csv">Save ordered CSV</button></div><p role="status" id="testMsg"></p>
 </details>
 <footer>Matrix.ai &nbsp; / &nbsp; Inner AI 0.1 &nbsp; · &nbsp; Andrei Ursachi &nbsp; · &nbsp; Local binary prediction</footer>
@@ -352,9 +354,129 @@ function exampleResults() {
           noisy:scoreStream(packets(666,demo,1,.1)),random:scoreStream(packets(666,demo,1,.5)),
           outside:scoreStream(packets(666,long))};
 }
+// Phase recovery from measurements in degrees. No key values are used to identify a phase.
+function wrap(a,period=360) {
+  return ((a+period/2)%period+period)%period-period/2;
+}
+function phaseFit(angles,prior,h=1) {
+  if(!Array.isArray(angles)||angles.length!==3||!angles.every(Number.isFinite)||!Number.isFinite(prior)||![1,2].includes(h))
+    throw RangeError("Invalid phase sample");
+  const rad=Math.PI/180;
+  let c=0,s=0;
+  for(const a of angles){c+=Math.cos(3*a*rad);s+=Math.sin(3*a*rad);}
+  const coherence=Math.hypot(c,s)/3;
+  if(coherence<0.49) throw RangeError("Unreliable third harmonic");
+  const center=Math.atan2(s,c)/(3*rad);
+  const delta=wrap(center-prior,120);
+  if(Math.abs(delta)>50)throw RangeError("Uncertain phase branch");
+  const phase=prior+delta, labels=[], residual=[];
+  for(const a of angles) {
+    const d=[0,1,5].map(d=>({d,e:Math.abs(wrap(a-phase-120*h*d))})).sort((v,w)=>v.e-w.e)[0];
+    if(d.e>40 || labels.includes(d.d))throw RangeError("Unresolved slots");
+    labels.push(d.d);residual.push(d.e);
+  }
+  return {phase,coherence,labels,residual};
+}
+class PhaseLock {
+  constructor(anchor=0,h=1) {
+    if(!Number.isFinite(anchor)||![1,2].includes(h))throw RangeError("Invalid calibration");
+    this.phase=anchor;this.h=h;this.r=0;this.frames=new Map();
+  }
+  receive(r,id,angle,x) {
+    if(!Number.isSafeInteger(r)||r<0||r>3e12||!Number.isSafeInteger(id)||!Number.isFinite(angle)||![0,1].includes(x))
+      throw RangeError("Invalid event");
+    if(r<this.r) return {status:"stale",frames:[]};
+    if(r>=this.r+4) return {status:"retry",frames:[]};
+    if(!this.frames.has(r))this.frames.set(r,new Map());
+    const frame=this.frames.get(r);
+    if(frame.has(id)) {
+      const z=frame.get(id);
+      return {status:z.angle===angle&&z.x===x?"duplicate":"conflict",frames:[]};
+    }
+    if(frame.size>=3) throw RangeError("Excess samples");
+    frame.set(id,{r,id,angle,x});
+    const frames=[];
+    while(this.frames.get(this.r)?.size===3){
+      const samples=Array.from(this.frames.get(this.r).values());
+      const fit=phaseFit(samples.map(z=>z.angle),this.phase,this.h);
+      const readings=samples.map((z,i)=>({...z,d:fit.labels[i]}));
+      frames.push({r:this.r,fit,readings});
+      this.phase=fit.phase;this.frames.delete(this.r++);
+    }
+    return {status:"accepted",frames};
+  }
+}
+// Synthetic source. Offset d travels only in the evaluator's separate truth map.
+// The receiver sees a round, a packet ID assigned after shuffling, a phase and a bit.
+function phaseSource(rows,h,seed,jitter=16,drift=7,initial=18) {
+  const rand=randomSource(seed);
+  const rowsWithAngle=rows.map(z=>({...z,angle:wrap(initial+drift*z.r+120*h*z.d+jitter*(2*rand()-1),360)}));
+  const arrivals=shuffledBlocks(rowsWithAngle,randomSource(seed+131));
+  const truth=new Map();
+  const events=arrivals.map(({r,d,x,angle},id)=>{truth.set(id,d);return {r,id,angle,x};});
+  return {events,truth};
+}
+function trialPhase(seed,h,anchor=0,n=666) {
+  const src=phaseSource(packets(n,demo,h,0,seed),h,seed);
+  const lock=new PhaseLock(anchor,h), router=new Harmony(h);
+  let count=0, wrong=0, hits=0, maxError=0, minCoherence=1, comparisons=0;
+  const reference=new Uint8Array(3);
+  const expected=packets(n,demo,h);
+  for(const ev of src.events){
+    const batch=lock.receive(ev.r,ev.id,ev.angle,ev.x);
+    if(batch.status!=="accepted") throw Error("Input outside window");
+    for(const frame of batch.frames) {
+      const e=Math.abs(wrap(frame.fit.phase-(18+7*frame.r)));
+      maxError=Math.max(maxError,e);
+      minCoherence=Math.min(minCoherence,frame.fit.coherence);
+      for(const row of frame.readings) {
+        count++; wrong+=Number(row.d!==src.truth.get(row.id));
+        const result=router.accept(row.r,row.d,row.x);
+        if(result.status!=="accepted")throw Error("Router admission");
+        for(const z of result.out) {
+          if(anchor===0 && (z.y!==guess(reference)||z.x!==expected[z.t].x||z.d!==expected[z.t].d)) throw Error("Wrong reconstruction");
+          learn(reference,expected[z.t].x);
+          if(z.t>=36){hits+=Number(z.x===z.y);comparisons++;}
+        }
+      }
+    }
+  }
+  if(count!==n || router.head!==n || lock.frames.size!==0) throw Error("Incomplete");
+  return {count,wrong,hits,comparisons,maxError,minCoherence};
+}
+function runPhaseTests(n=100) {
+  const results={trials:0,measurements:0,wrong:0,hits:0,scored:0,maxError:0,minCoherence:1};
+  for(let seed=1;seed<=n;seed++)for(const h of [1,2]){
+    const r=trialPhase(seed,h);
+    results.trials++;results.measurements+=r.count;results.wrong+=r.wrong;
+    results.hits+=r.hits;results.scored+=r.comparisons;
+    results.maxError=Math.max(results.maxError,r.maxError);
+    results.minCoherence=Math.min(results.minCoherence,r.minCoherence);
+  }
+  if(results.wrong || results.scored!==results.hits || results.maxError>16.000001) throw Error("Phase recovery");
+  const unanchored=trialPhase(1,1,120);
+  if(unanchored.wrong!==666 || unanchored.hits!==630) throw Error("Cyclic ambiguity");
+  const lock=new PhaseLock(0,1);
+  if(lock.receive(1,6,0,1).status!=="accepted"||lock.receive(1,6,0,1).status!=="duplicate"||
+     lock.receive(1,6,1,1).status!=="conflict"||lock.receive(4,8,90,1).status!=="retry")throw Error("Packet policy");
+  for(let mask=0;mask<8;mask++) {
+    for(let sign of [-1,1]) {
+      const a=[0,1,5].map((d,i)=>120*d+sign*7+((mask>>i)&1?16:-16));
+      const fit=phaseFit(a,-sign*16,1);
+      if(fit.labels.join()!=="0,1,5")throw Error("Edge phase");
+    }
+  }
+  let rejects=0;
+  for(const v of [[0,0,0],[0,40,80],[59,179,299]]){
+    try {phaseFit(v,0);}catch(e){if(e instanceof RangeError) rejects++;}
+  }
+  if(rejects!==3)throw Error("Collision guard");
+  return {results,wrongAnchor:unanchored};
+}
 const $=id=>document.getElementById(id);
 const colors={0:"#a7f4ce",1:"#8fcaff",5:"#ffce85"};
 const bankUI=makeTable().bank;
+let originalAt=[], lockSim=null, truthMap=null, labeled=0, wrong=0, lastFit=null;
 let live=false, timer=null, stream=[], cursor=0, net, history=[], log=[], correct=0, samples=0, lag3=0, lag21=0;
 let serial, mismatch=0, held=null, halted=false, words={...demo}, released, trace, itemCount=0;
 function note(msg){$("msg").textContent=msg;}
@@ -364,7 +486,7 @@ function stopWith(msg){
   pause(); halted=true; $("warning").hidden=false;$("warning").textContent=msg;
 }
 function reset(){
-  pause();halted=false;$("warning").hidden=true;
+  pause();halted=false;lockSim=null;truthMap=null;originalAt=[];labeled=0;wrong=0;lastFit=null;$("warning").hidden=true;
   const h=live?1:Number($("harmonic").value);
   net=new Harmony(h===3?1:h);
   serial=new Uint8Array(3);
@@ -386,12 +508,35 @@ function reset(){
     const patterns=sig==="outside"?{0:"00000001",1:"00000001",5:"00000001"}:sig==="custom"?words:demo;
     const rows=packets(666,patterns,h,sig==="noise" ? 0.1 : sig==="random" ? 0.5 : 0);
     stream=arrival==="shuffle"?shuffledBlocks(rows,randomSource(12001)):rows;
+    if(arrival==="phase"||arrival==="false") {
+      const feed=phaseSource(rows,h,1);
+      lockSim=new PhaseLock(arrival==="phase"?0:120,h);
+      truthMap=feed.truth;stream=feed.events;
+    }
     if(arrival==="hold")held=stream.splice(1,1)[0];
     note(held?"Beat 2 will be withheld. Watch the other loops process their own readings.":"Press Play to follow individual arrivals or Finish run to score 630 predictions.");
   }
   render();
 }
 function consume(z){
+  if(!lockSim)return consumeTagged(z);
+  let group;
+  try { group=lockSim.receive(z.r,z.id,z.angle,z.x); } catch(e){stopWith(e.message);return false;}
+  if(group.status!=="accepted"){stopWith("Packet rejected. "+group.status);return false;}
+  if(!lockSim)itemCount++;
+  const before=net.head;
+  for(const frame of group.frames){
+    lastFit=frame.fit;
+    for(const row of frame.readings){
+      labeled++;
+      wrong+=Number(row.d!==truthMap.get(row.id));originalAt[3*row.r+slotOf(row.d,net.h)]=truthMap.get(row.id);
+      if(!consumeTagged(row))return false;
+    }
+  }
+  setLog("Round "+(z.r+1)+" · "+Math.round(z.angle)+"° · "+(net.head-before)+" released");
+  return true;
+}
+function consumeTagged(z){
   const res=net.accept(z.r,z.d,z.x);
   if(res.status==="retry"){pause();return false;}
   if(res.status!=="accepted"){stopWith("Rejected event. Reset to start a new trial.");return false;}
@@ -410,7 +555,7 @@ function consume(z){
     trace[u.d]=(trace[u.d]+u.x).slice(-12);
   }
   if(live)setLog("Beat "+b+"  ·  guessed "+res.out[0].y+"  ·  key "+z.x);
-  else setLog("Beat "+b+"  ·  D"+z.d+"  ·  "+res.out.length+" released");
+  else if(!lockSim)setLog("Beat "+b+"  ·  D"+z.d+"  ·  "+res.out.length+" released");
   return true;
 }
 function next(draw=true){
@@ -469,18 +614,30 @@ function render(){
     return row?'<i class="'+(row.y===undefined?"arrived":"ready")+'">'+row.x+'</i>':'<i class="empty">·</i>';
   }).join("");
   $("waiting").textContent=net.wait.size+" / 12";
+  $("bufferTitle").textContent=lockSim?"Unlabeled arrivals":"Arrival buffer";
+  $("phaseStats").hidden=!lockSim;
+  if(lockSim) {
+    const pending=Array.from(lockSim.frames.values()).flatMap(f=>Array.from(f.values()));
+    $("queue").innerHTML=Array.from({length:12},(_,i)=>pending[i]?'<i class="arrived">'+pending[i].x+'</i>':'<i class="empty">·</i>').join("");
+    $("waiting").textContent=pending.length+" / 12";
+    $("phaseStats").style.color=wrong?"var(--rose)":"var(--mint)";
+    $("phaseStats").textContent="Wrong labels "+wrong+" / "+labeled+(lastFit?" · phase "+Math.round(wrap(lastFit.phase,360))+"°":"");
+  }
   $("accuracy").textContent=samples?correct+" / "+samples:"—";
   $("count").textContent=net.head+(live?"":" / 666");
   $("fill").style.width=(net.head/666*100)+"%";
   $("history").innerHTML=log.length?log.map(l=>'<div class="record">'+l+'</div>').join(""):'<p class="small">No inputs yet.</p>';
   const pct=(hits,n)=>n? (100*hits/n).toFixed(1)+"%":"—";
   const values=[["Three loops",pct(correct,samples)],["Copy 3 beats back",pct(lag3,live?Math.max(0,samples-3):samples)],["Copy 21 beats back",pct(lag21,live?Math.max(0,samples-21):samples)],["Ordered replay differences",mismatch]];
+  if(lockSim) values.unshift(["Correct loop assignments",pct(labeled-wrong,labeled)]);
   $("scores").innerHTML=values.map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+v+'</strong></div>').join("");
   $("basis").textContent=live?"Copy scores start once enough keys exist.":"Same released bits, starting with beat 37. The replay check compares predictions and state updates.";
+  if(lockSim) $("basis").textContent="Label accuracy includes all resolved packets. Predictions start at beat 37. The ordered check reuses the inferred labels.";
   $("release").hidden=live||!held||halted;
   $("csv").disabled=history.length===0;
   for(const id of ["play","step","end"]) $(id).disabled=done||blocked||halted;
-  if(done)note("Complete. "+correct+" correct out of 630 scored. "+mismatch+" differences from ordered processing.");
+  if(done&&wrong)note("False lock. "+correct+" / "+samples+" correct predictions, but "+wrong+" / "+labeled+" wrong loop assignments.");
+  else if(done)note("Complete. "+correct+" correct out of 630 scored. "+mismatch+" differences from ordered processing.");
   else if(blocked)note("Beat 2 is missing. Release it to resume ordered output. Other loops have advanced.");
   else if(!live&&!halted&&itemCount>0)note(itemCount+" received · "+net.head+" released · "+(net.head<36?(36-net.head)+" learning beats left":samples+" predictions scored"));
 }
@@ -512,12 +669,12 @@ document.addEventListener("keydown",ev=>{
 $("check").onclick=()=>{
   pause();
   try{
-    const c=testCore(), a=testAsync(10);
-    $("testMsg").textContent=c.pairs.toLocaleString("en-US")+" starting state and target pairs passed. "+a.accepted.toLocaleString("en-US")+" shuffled packets matched ordered execution.";
+    const c=testCore(), a=testAsync(10), ph=runPhaseTests(2);
+    $("testMsg").textContent=c.pairs.toLocaleString("en-US")+" starting state and target pairs passed. "+a.accepted.toLocaleString("en-US")+" shuffled packets matched ordered execution. Both anchor cases passed.";
   }catch(e){$("testMsg").textContent="Check failed. "+e.message;}
 };
 $("csv").onclick=()=>{
-  const csv=["beat,round_zero_based,offset,actual,predicted,correct,state_after,scored",...history.map(u=>[u.t+1,u.r,u.d,u.x,u.y,Number(u.x===u.y),u.after,Number(live||u.t>=36)].join(","))].join("\r\n");
+  const csv=["beat,round_zero_based,offset,actual,predicted,correct,state_after,scored,original_offset",...history.map(u=>[u.t+1,u.r,u.d,u.x,u.y,Number(u.x===u.y),u.after,Number(live||u.t>=36),lockSim?originalAt[u.t]:u.d].join(","))].join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const link=document.createElement("a");link.href=url;link.download="Inner-AI.csv";
   document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
