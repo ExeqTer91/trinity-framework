@@ -92,7 +92,7 @@ select,button,input{padding:8px 9px}
 @media(max-width:370px){.top .cap{font-size:.73rem}.controls .primary{min-width:76px}.small{font-size:.82rem}.right{padding:12px 10px}.lane span{font-size:.76rem}select{font-size:.94rem}}
 </style></head>
 <body><main>
-<div class="top"><div class="brand"><span class="sigil" aria-hidden="true"><i></i><i></i><i></i></span>Matrix.ai</div><div class="cap">Offline &nbsp; / &nbsp; Free to use</div></div>
+<div class="top"><div class="brand"><span class="sigil" aria-hidden="true"><i></i><i></i><i></i></span>Matrix.ai</div><div class="cap">Offline &nbsp; / &nbsp; 1 KB model</div></div>
 <div class="intro"><div><h1>Inner AI</h1><p>Three loops predict the next bit. Recover the beat order from noisy phases, then check whether the right loop made each forecast.</p></div>
 <div class="seg" role="group" aria-label="Input mode"><button id="modeRun" aria-pressed="true">Replay</button><button id="modeLive" aria-pressed="false">Your keys</button></div></div>
 <div id="config" class="config">
@@ -130,11 +130,21 @@ select,button,input{padding:8px 9px}
 <details><summary>Checks and limits</summary>
 <p>Run the local checks to regenerate the transition table, try every starting state against every legal window and compare shuffled arrivals with ordered processing. The 464-byte table is fixed. The display, event buffer and log require additional memory.</p>
 <p>Clean replay uses 10010, 110100 and 1001101. The noisy and random trials flip each bit with probabilities 0.1 and 0.5 using seed 163. Period 8 uses 00000001 for each loop. Arrival blocks are at most 12 events. Try holding beat 2 to see why a missing label cannot simply be skipped.</p>
-<div class="row"><button id="check">Run checks</button><button id="csv">Save ordered CSV</button></div><p role="status" id="testMsg"></p>
+<p>The app reads its three-loop model from 1,000 ASCII bytes embedded below the display. The settings and line endings occupy 72 bytes. The remaining 928 characters encode 464 transitions. The browser code, phase calculations and display run separately. The text is data and cannot run commands.</p><div class="row"><button id="saveModel">Save InnerAI.txt</button><button id="check">Run checks</button><button id="csv">Save ordered CSV</button></div><p role="status" id="testMsg"></p>
 </details>
-<footer>Matrix.ai &nbsp; / &nbsp; Inner AI 0.1 &nbsp; · &nbsp; Andrei Ursachi &nbsp; · &nbsp; Local binary prediction</footer>
+<footer>Matrix.ai &nbsp; / &nbsp; Inner AI 0.2 &nbsp; · &nbsp; Andrei Ursachi &nbsp; · &nbsp; Local binary prediction</footer>
 <noscript>Open this file in a browser with JavaScript enabled.</noscript>
-</main><script>
+</main><script id="inner-model" type="text/plain">INNER1
+D=0,1,5
+N=232
+CUT=116
+WIN=12
+LOCK=49,50,40
+ZERO=0
+P=7
+H=1,2
+HEX=0036754b035a760f7863063b081e091779467cc37e190c467f05817a121c1423872a89040b3e0d4e805e826e13201527882d8a341b3a1d3e1f422146224a244e265228052b5e2c622e7a306a316e33728e0e903b93439510981199539b839d5b9f84a285a47ba686a873a91a383aad1c3c3eb11e4042b5204446b902484abd234c4ec1255052c5275405c929585acd2a5c5ed1016062d52d647ad92f686add046c6ee1327072e534350eaa8f393bae163d0fb2924143b6174510ba96494bbe184d11c2775153c6195583ca9c5907ce8b5d84d2a06163d60a6585daa3697bde8d6d86e2a77173e674e674d101b9028904c2777f055907d60a817aa47be17d8e0e95109b83a285ae16be18ce8bde8d760f98119f84a68609177e19d68ca91a121c081e13201423c1251527c929872a882dd92fe1328a34aa8fae91b2920994ba96be977e9aca9cce9ed2a0d6a1daa3dea5e2a70036a9ab1b3a12af0b3e08b31f4213b77946b9bb224a14bf0d4e7cc3265215c77f56c9cb035a87cf805ed1d32c6288d78166d9db306a89df826ee1e333728ae78e37aaac903baeb0763fb2b4934309b89547babc754bbec0984fc2c499537ec89b57cacc9d5bced09f5fd2d47863d6d8a267dadca46bdee0a66fe2e4a873
+</script><script>
 "use strict";
 
 function makeTable(maxP=7) {
@@ -183,9 +193,35 @@ function learn1(s, x) {
   return Math.floor(s/5) + 25*vote;
 }
 
-const move = new Uint8Array([0,54,117,75,3,90,118,15,120,99,6,59,8,30,9,23,121,70,124,195,126,25,12,70,127,5,129,122,18,28,20,35,135,42,137,4,11,62,13,78,128,94,130,110,19,32,21,39,136,45,138,52,27,58,29,62,31,66,33,70,34,74,36,78,38,82,40,5,43,94,44,98,46,122,48,106,49,110,51,114,142,14,144,59,147,67,149,16,152,17,153,83,155,131,157,91,159,132,162,133,164,123,166,134,168,115,169,26,56,58,173,28,60,62,177,30,64,66,181,32,68,70,185,2,72,74,189,35,76,78,193,37,80,82,197,39,84,5,201,41,88,90,205,42,92,94,209,1,96,98,213,45,100,122,217,47,104,106,221,4,108,110,225,50,112,114,229,52,53,14,170,143,57,59,174,22,61,15,178,146,65,67,182,23,69,16,186,150,73,75,190,24,77,17,194,119,81,83,198,25,85,131,202,156,89,7,206,139,93,132,210,160,97,99,214,10,101,133,218,163,105,123,222,141,109,134,226,167,113,115,230,116,230,116,209,1,185,2,137,4,194,119,127,5,89,7,214,10,129,122,164,123,225,125,142,14,149,16,155,131,162,133,174,22,190,24,206,139,222,141,118,15,152,17,159,132,166,134,9,23,126,25,214,140,169,26,18,28,8,30,19,32,20,35,193,37,21,39,201,41,135,42,136,45,217,47,225,50,138,52,170,143,174,145,178,146,9,148,186,150,190,151,126,154,202,156,206,158,210,160,214,161,218,163,222,165,226,167,0,54,169,171,27,58,18,175,11,62,8,179,31,66,19,183,121,70,185,187,34,74,20,191,13,78,124,195,38,82,21,199,127,86,201,203,3,90,135,207,128,94,209,211,44,98,136,215,129,102,217,219,48,106,137,223,130,110,225,227,51,114,138,231,142,55,170,172,144,59,174,176,118,63,178,180,147,67,9,184,149,71,186,188,117,75,190,192,152,79,194,196,153,83,126,200,155,87,202,204,157,91,206,208,159,95,210,212,120,99,214,216,162,103,218,220,164,107,222,224,166,111,226,228,168,115]);
+// The text model is data only. No dynamic evaluation.
+function readModel(src) {
+  function requireField(ok){if(!ok) throw Error("Invalid InnerAI.txt model");}
+  requireField(typeof src==="string" && src.length===1000 && !/[^\x0a\x20-\x7e]/.test(src));
+  const lines=src.split("\n");
+  requireField(lines.length===11 && lines[0]==="INNER1" && lines[10]==="");
+  const names=["D","N","CUT","WIN","LOCK","ZERO","P","H","HEX"];
+  const f={};
+  for(let i=0;i<names.length;i++){
+    const name=names[i],line=lines[i+1];
+    requireField(line.startsWith(name+"="));
+    const data=line.slice(name.length+1);
+    requireField(name==="HEX"?/^[0-9a-f]{928}$/.test(data):/^\d+(,\d+)*$/.test(data));
+    f[name]=data;
+  }
+  const offsets=f.D.split(",").map(Number), harmonics=f.H.split(",").map(Number);
+  const n=+f.N, cut=+f.CUT, windowSize=+f.WIN, start=+f.ZERO, period=+f.P;
+  const [percent,step,residual]=f.LOCK.split(",").map(Number);
+  requireField(f.D==="0,1,5" && f.H==="1,2" && n===232 && cut*2===n && start===0 &&
+    period===7 && windowSize===12 && f.LOCK==="49,50,40");
+  const transitions=Uint8Array.from(f.HEX.match(/../g),s=>parseInt(s,16));
+  requireField(transitions.length===2*n && transitions.every(i=>i<n));
+  return {offsets,harmonics,n,cut,windowSize,start,period,coherence:percent/100,step,residual,transitions};
+}
+const modelText=document.getElementById("inner-model").textContent;
+const model=readModel(modelText);
+const move=model.transitions;
 // Three mutable bytes. No external clock. Entries are in next-use order.
-function guess(q) { return Number(q[0] >= 116); }
+function guess(q) { return Number(q[0] >= model.cut); }
 function learn(q,x) {
   if (x!==0 && x!==1) return false;
   const next=move[q[0]*2+x];
@@ -194,17 +230,17 @@ function learn(q,x) {
 }
 // In lab mode h=2 reverses the relative rotation. Multiples of 3 collapse the slots.
 function slotOf(d,h=1) {
-  if(![0,1,5].includes(d) || !Number.isSafeInteger(h) || h<1 || h%3===0) throw RangeError("Phase collision or bad label");
+  if(!model.offsets.includes(d) || !Number.isSafeInteger(h) || h<1 || h%3===0) throw RangeError("Phase collision or bad label");
   return (3-(h%3)*d%3)%3;
 }
 function sequence(h=1) {
-  return [0,1,5].sort((a,b)=>slotOf(a,h)-slotOf(b,h));
+  return model.offsets.slice().sort((a,b)=>slotOf(a,h)-slotOf(b,h));
 }
 class Harmony {
   constructor(h=1) {
     this.order=sequence(h);
     this.h=h;
-    this.q=new Uint8Array(3);
+    this.q=new Uint8Array(model.offsets.length).fill(model.start);
     this.at=[0,0,0];
     this.head=0;
     this.wait=new Map();
@@ -214,14 +250,14 @@ class Harmony {
        return {status:"invalid",out:[]};
     const i=slotOf(d,this.h), t=3*r+i;
     if(t<this.head) return {status:"stale",out:[]};
-    if(t-this.head>=12) return {status:"retry",out:[]};
+    if(t-this.head>=model.windowSize) return {status:"retry",out:[]};
     if(this.wait.has(t)) return {status:this.wait.get(t).x===x?"duplicate":"conflict",out:[]};
     this.wait.set(t,{r,d,x,t});
     // A faster phase can process new inputs while another is missing.
     // Only that same phase's prior state can influence the prediction.
     while(this.wait.has(3*this.at[i]+i)) {
       const row=this.wait.get(3*this.at[i]+i);
-      row.y=Number(this.q[i]>=116);
+      row.y=Number(this.q[i]>=model.cut);
       this.q[i]=move[2*this.q[i]+row.x];
       row.after=this.q[i];
       this.at[i]++;
@@ -359,34 +395,34 @@ function wrap(a,period=360) {
   return ((a+period/2)%period+period)%period-period/2;
 }
 function phaseFit(angles,prior,h=1) {
-  if(!Array.isArray(angles)||angles.length!==3||!angles.every(Number.isFinite)||!Number.isFinite(prior)||![1,2].includes(h))
+  if(!Array.isArray(angles)||angles.length!==3||!angles.every(Number.isFinite)||!Number.isFinite(prior)||!model.harmonics.includes(h))
     throw RangeError("Invalid phase sample");
   const rad=Math.PI/180;
   let c=0,s=0;
   for(const a of angles){c+=Math.cos(3*a*rad);s+=Math.sin(3*a*rad);}
   const coherence=Math.hypot(c,s)/3;
-  if(coherence<0.49) throw RangeError("Unreliable third harmonic");
+  if(coherence<model.coherence) throw RangeError("Unreliable third harmonic");
   const center=Math.atan2(s,c)/(3*rad);
   const delta=wrap(center-prior,120);
-  if(Math.abs(delta)>50)throw RangeError("Uncertain phase branch");
+  if(Math.abs(delta)>model.step)throw RangeError("Uncertain phase branch");
   const phase=prior+delta, labels=[], residual=[];
   for(const a of angles) {
-    const d=[0,1,5].map(d=>({d,e:Math.abs(wrap(a-phase-120*h*d))})).sort((v,w)=>v.e-w.e)[0];
-    if(d.e>40 || labels.includes(d.d))throw RangeError("Unresolved slots");
+    const d=model.offsets.map(d=>({d,e:Math.abs(wrap(a-phase-120*h*d))})).sort((v,w)=>v.e-w.e)[0];
+    if(d.e>model.residual || labels.includes(d.d))throw RangeError("Unresolved slots");
     labels.push(d.d);residual.push(d.e);
   }
   return {phase,coherence,labels,residual};
 }
 class PhaseLock {
   constructor(anchor=0,h=1) {
-    if(!Number.isFinite(anchor)||![1,2].includes(h))throw RangeError("Invalid calibration");
+    if(!Number.isFinite(anchor)||!model.harmonics.includes(h))throw RangeError("Invalid calibration");
     this.phase=anchor;this.h=h;this.r=0;this.frames=new Map();
   }
   receive(r,id,angle,x) {
     if(!Number.isSafeInteger(r)||r<0||r>3e12||!Number.isSafeInteger(id)||!Number.isFinite(angle)||![0,1].includes(x))
       throw RangeError("Invalid event");
     if(r<this.r) return {status:"stale",frames:[]};
-    if(r>=this.r+4) return {status:"retry",frames:[]};
+    if(r>=this.r+model.windowSize/3) return {status:"retry",frames:[]};
     if(!this.frames.has(r))this.frames.set(r,new Map());
     const frame=this.frames.get(r);
     if(frame.has(id)) {
@@ -475,7 +511,15 @@ function runPhaseTests(n=100) {
 }
 const $=id=>document.getElementById(id);
 const colors={0:"#a7f4ce",1:"#8fcaff",5:"#ffce85"};
-const bankUI=makeTable().bank;
+// Read each state's period from its no-error cycle. The table generator is for tests only.
+const bankUI=Array.from({length:model.n},(_,i)=>{
+  let state=i;
+  for(let p=1;p<=model.period;p++){
+    state=move[2*state+Number(state>=model.cut)];
+    if(state===i)return {p};
+  }
+  throw Error("Invalid transition cycle");
+});
 let originalAt=[], lockSim=null, truthMap=null, labeled=0, wrong=0, lastFit=null;
 let live=false, timer=null, stream=[], cursor=0, net, history=[], log=[], correct=0, samples=0, lag3=0, lag21=0;
 let serial, mismatch=0, held=null, halted=false, words={...demo}, released, trace, itemCount=0;
@@ -488,7 +532,7 @@ function stopWith(msg){
 function reset(){
   pause();halted=false;lockSim=null;truthMap=null;originalAt=[];labeled=0;wrong=0;lastFit=null;$("warning").hidden=true;
   const h=live?1:Number($("harmonic").value);
-  net=new Harmony(h===3?1:h);
+  net=new Harmony(h===3?model.harmonics[0]:h);
   serial=new Uint8Array(3);
   history=[];log=[];cursor=0;correct=0;samples=0;lag3=0;lag21=0;mismatch=0;held=null;itemCount=0;
   released={0:0,1:0,5:0};trace={0:"",1:"",5:""};
@@ -592,7 +636,7 @@ function clock(d,done) {
     s+='<circle cx="'+x+'" cy="'+y+'" r="18" stroke="'+colors[id]+'" fill="'+(active?colors[id]:"#101b1e")+'"/>';
     s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="'+(active?"#0a1616":colors[id])+'" font-size="16">D'+id+'</text>';
   }
-  const main=halted?"×":done?"✓":String(Number(released[d]>=116));
+  const main=halted?"×":done?"✓":String(Number(released[d]>=model.cut));
   s+='<g text-anchor="middle"><text x="155" y="106" fill="#afbec1" font-size="15">'+(halted?"COLLISION":done?"COMPLETE":"FORECAST")+'</text><text x="155" y="174" font-size="74" fill="'+(halted?"#ffce85":done?"#a7f4ce":colors[d])+'">'+main+'</text>';
   s+='<text x="155" y="200" font-size="15" fill="#afbec1">'+(halted?"STOP":done?"666 BEATS":"BEAT "+(net.head+1))+'</text></g>';
   $("phase").innerHTML=s;
@@ -672,6 +716,11 @@ $("check").onclick=()=>{
     const c=testCore(), a=testAsync(10), ph=runPhaseTests(2);
     $("testMsg").textContent=c.pairs.toLocaleString("en-US")+" starting state and target pairs passed. "+a.accepted.toLocaleString("en-US")+" shuffled packets matched ordered execution. Both anchor cases passed.";
   }catch(e){$("testMsg").textContent="Check failed. "+e.message;}
+};
+$("saveModel").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([modelText],{type:"text/plain;charset=us-ascii"}));
+  const link=document.createElement("a");link.href=url;link.download="InnerAI.txt";
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 $("csv").onclick=()=>{
   const csv=["beat,round_zero_based,offset,actual,predicted,correct,state_after,scored,original_offset",...history.map(u=>[u.t+1,u.r,u.d,u.x,u.y,Number(u.x===u.y),u.after,Number(live||u.t>=36),lockSim?originalAt[u.t]:u.d].join(","))].join("\r\n");
