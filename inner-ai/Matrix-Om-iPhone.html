@@ -52,7 +52,8 @@
 #omapp #answer{white-space:pre-wrap;overflow-wrap:anywhere}
 #omapp #bars div{display:grid;grid-template-columns:30px 1fr 50px;align-items:center;gap:10px;margin:6px 0}
 #omapp #bars i{display:block;background:var(--sea);height:6px;border-radius:4px}
-@media(max-width:350px){#omapp{padding-inline:12px}#omapp .trio{font-size:12px}#omapp .pair button{font-size:15px;padding-inline:6px}#omapp #signal{font-size:10px}}</style>
+@media(max-width:350px){#omapp{padding-inline:12px}#omapp .trio{font-size:12px}#omapp .pair button{font-size:15px;padding-inline:6px}#omapp #signal{font-size:10px}}
+#omapp #pattern{display:block;color:var(--ink);font:500 16px/1.3 ui-monospace,monospace;width:100%;margin-top:9px;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}#omapp #comparison{overflow-wrap:anywhere}#omapp #comparison:empty{display:none}</style>
 </head><body>
 <main id="omapp">
 <header><div class="brand"><svg width="35" height="35" viewBox="-25 -25 50 50" fill="none" stroke-width="2.2" aria-hidden="true"><ellipse cy="-8" ry="14" rx="8.5" stroke="#7ee1c5"/><ellipse cy="-8" ry="14" rx="8.5" stroke="#ecc383" transform="rotate(120)"/><ellipse cy="-8" ry="14" rx="8.5" stroke="#bfaeff" transform="rotate(240)"/><circle r="2" fill="#ffffdd"/></svg>Matrix <strong>Om</strong></div><small id="source">Local</small></header>
@@ -92,15 +93,24 @@
 <div class="pair"><button id="saveA">Set sound A</button><button id="saveB">Set sound B</button></div>
 <div id="result" class="result" aria-live="polite"></div>
 <p id="baseline" class="hint"></p>
-<p class="hint" id="lesson">Set A from Original and B from Turn harmonic 4. Try Original again. The amplitudes alone barely change.</p><details><summary>How the comparison works</summary><p>The app gives less weight to phases that depend on weak harmonics. If an example is too far away or neither label clearly wins, it leaves the choice open. A match measures similarity only.</p><p>Vowel shape compares a smoothed spectrum across three steady windows. It can work without a reliable phase reading. Try two distinct vowels of your own. The result is a relative comparison.</p></details>
+<p class="hint" id="lesson">Set A from Original and B from Turn harmonic 4. Try Original again. The amplitudes alone barely change.</p><details><summary>How the comparison works</summary><p>Choose Vowel shape for vowels at changing pitches. Choose Harmonic phase for closely matched pitches and phase-only differences. The app gives less weight to phases that depend on weak harmonics. If an example is too far away or neither label clearly wins, it leaves the choice open. A match measures similarity only.</p><p>Vowel shape compares a smoothed spectrum across three steady windows. It can work without a reliable phase reading. Try two distinct vowels of your own. The result is a relative comparison.</p></details>
 <button id="again" class="wide">Choose another signal</button>
 <h2>Predict the next label</h2>
 <p>Tap the correct label after each reading, or practice a rhythm like B A A. Every guess is made before your tap.</p>
-<div class="line"><span>Next guess</span><b class="big" id="guess">A</b></div>
+<div class="line"><span>Three-beat guess</span><b class="big" id="guess">A</b></div>
+<div class="line"><span id="activeStride">2 · 3 · 5 guess</span><b class="big" id="mixedGuess">A</b></div>
 <div class="pair"><button id="keyA">A</button><button id="keyB">B</button></div>
-<div class="line"><span id="recent">No taps yet</span><b id="score">0 / 0</b></div>
+<div class="line"><span>Three-beat score</span><b id="score">0 / 0</b></div>
+<div class="line"><span>2 · 3 · 5 score</span><b id="mixedScore">0 / 0</b></div>
+<div class="line"><span id="recent">No taps yet</span></div>
 <div class="pair"><button id="demoSeq">Try 36 taps</button><button id="resetSeq">Clear taps</button></div>
-<details><summary>How the predictor learns</summary><p>Three counters take turns updating from confirmed A/B labels. The 1,000-byte table is fixed. The counters change. The demo starts fresh and repeats B A A twelve times.</p></details>
+<details><summary>Test your own repeating pattern</summary>
+<label for="pattern">Pattern · A and B only</label>
+<input id="pattern" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" value="BAABABBAAB">
+<p class="hint">Running this replaces the current taps. Both predictors start at zero and see 120 labels.</p>
+<button id="runPattern" class="wide">Compare 120 taps</button>
+<p aria-live="polite" id="comparison"></p>
+</details><details><summary>How the predictors learn</summary><p>The three-beat predictor sees every third label in each lane. The second predictor follows every second, third and fifth label in parallel. It picks the stride with the fewest recent mistakes. Both read the same 1,000-byte table. Only their counters and scores change. The demo starts fresh and repeats B A A twelve times.</p></details>
 <h2>Memory</h2>
 <p class="hint" id="saved">Session only. Save stores two numeric descriptions, recent labels and counters. Save again to update.</p>
 <div class="pair"><button id="keep">Save on device</button><button id="erase">Erase all</button></div>
@@ -120,7 +130,7 @@
 <details><summary>About Matrix Om</summary>
 <p>The 0, 1, 5 offsets come from Andrei Ursachi’s three-loop construction. Here they shift three microphone windows by fractions of a period. The 2, 3, 5 relation supplies two timing-independent phase comparisons.</p>
 <p>OM-1 learned to reduce noise on synthetic examples. These measurements describe sound. They cannot establish a cosmic origin or identify a person. The pattern learner predicts labels only.</p>
-<p>Version 0.2 · OM-1 935 B · INNER1 1,000 B</p></details>
+<p>Version 0.3 · OM-1 935 B · INNER1 1,000 B</p></details>
 </section>
 </main>
 <script id="payload" type="application/json">{"model":"OM1:19:30:02\n0.056000000000000,0.0080000000000000\ngXB+fnx8jYyEg4OJf4B8fXePiXOCdXuEf39+g4aAg3mFhH6AfYd3ioB9goOGiIB3e317gIGEiIiNeowzf4J8g4h/f3F8fXyBdoGFdoh6gIZ+gICAfoGAf4CBf4GBgYGBgH+AgoCAgICAf4CAgYCBf39/f3+CgH99hX2JfoOGgXSFf354gIF/gId7g32Ff4R9goeAfHt/gYJ6foaJi32Oc4CEgH59gnyDhIOAfoCCfIV6f3eIem9/gYKGdn9+gH9RgIN+hIBycWN/foJ9gHqFh4GCfoGNgXl6hY2Bm3+AgIF+foCBgIKBfn6AgIB/g32DeoGDhYWIe256f3uAd3l4e4dyi4p+gn5+gH97hIF+gX+AfH59fYFziYV/gICDg4N9gn+AfIGEhod+g4RyhYKBgHGEfG1/ZYCJiIV2g4CFdWyEkH9+fXmJhIOAgZiBfoN+fpKOkH57en17foZ9hoOFhIWDf4J9kpGxjX2CfX58g4CDgoKEhYqKiH+NhnB+gICAgH+AgH+AgIGBgYGBf4CBg3p+hISHi4OVfXp8cnh8hICDfmqCfYCAgIF/f4B/f4CCg4KDgn1/gYVvgoiCfoOA/4GAhnBveX19fXJ9lYCDgH6Cf3uEgHyBfHt7f4J5fn2Jf3+AgICBgICAgICCgoKCgn+AgIKEgYKDf4F5fHiBf316gYGHfXx8in2AeXx8e4GJhIODf42Df4B+mZmShoOHg4F9h36Cfn+Lf4GDgYh4jXGBg4OCgX9+gICAgYWCgHt3fnx2kICAe3+DhoNxe39+jXd/fXqCjnKBloZ2tYiEeIxzjKqGf1uMbHe0rE2DVoWmjISUd4CVeYJRjbZag31rXHe9tH1JgXNsy7ypgWmCunqCfBhfeaiA\n","inner":"INNER1\nD=0,1,5\nN=232\nCUT=116\nWIN=12\nLOCK=49,50,40\nZERO=0\nP=7\nH=1,2\nHEX=0036754b035a760f7863063b081e091779467cc37e190c467f05817a121c1423872a89040b3e0d4e805e826e13201527882d8a341b3a1d3e1f422146224a244e265228052b5e2c622e7a306a316e33728e0e903b93439510981199539b839d5b9f84a285a47ba686a873a91a383aad1c3c3eb11e4042b5204446b902484abd234c4ec1255052c5275405c929585acd2a5c5ed1016062d52d647ad92f686add046c6ee1327072e534350eaa8f393bae163d0fb2924143b6174510ba96494bbe184d11c2775153c6195583ca9c5907ce8b5d84d2a06163d60a6585daa3697bde8d6d86e2a77173e674e674d101b9028904c2777f055907d60a817aa47be17d8e0e95109b83a285ae16be18ce8bde8d760f98119f84a68609177e19d68ca91a121c081e13201423c1251527c929872a882dd92fe1328a34aa8fae91b2920994ba96be977e9aca9cce9ed2a0d6a1daa3dea5e2a70036a9ab1b3a12af0b3e08b31f4213b77946b9bb224a14bf0d4e7cc3265215c77f56c9cb035a87cf805ed1d32c6288d78166d9db306a89df826ee1e333728ae78e37aaac903baeb0763fb2b4934309b89547babc754bbec0984fc2c499537ec89b57cacc9d5bced09f5fd2d47863d6d8a267dadca46bdee0a66fe2e4a873\n"}</script>
@@ -350,11 +360,14 @@ function probe(id=0,hz=132,start=.35,fs=12000){
 }
 
 // A confirmed sequence is separate from the classifier, to avoid scoring its own guesses.
-function sequence(text){
+function transitionTable(text){
   const hex=text.trim().split("HEX=")[1]||"";
   if(!/^[a-f0-9]{928}$/i.test(hex))throw Error("Invalid INNER1 table.");
   const table=Uint8Array.from(hex.match(/../g),s=>parseInt(s,16));
   if(table.some(t=>t>=232))throw Error("Invalid INNER1 transition.");
+  return table
+}
+function sequence(text,table=transitionTable(text)){
   return function observe(book,x){
     if(x!==0&&x!==1)throw Error("Expected A or B.");
     const q=book.q,y=+(q[0]>=116);
@@ -523,6 +536,32 @@ function readSound(x,fs,w){
  return r
 }
 
+// The text weights are shared. Each stride has one state byte per residue.
+function counterBank(inner,strides=[3,2,5],decay=.94,table=transitionTable(inner)){
+  function blank(){return {q:strides.map(d=>Array(d).fill(0)),loss:strides.map(()=>0),correct:0,total:0}}
+  function valid(b){
+    return b&&Number.isInteger(b.total)&&b.total>=0&&b.total<=1e9&&Number.isInteger(b.correct)&&b.correct>=0&&b.correct<=b.total&&
+      Array.isArray(b.loss)&&b.loss.length===strides.length&&b.loss.every(v=>Number.isFinite(v)&&v>=0&&v<=1000)&&
+      Array.isArray(b.q)&&b.q.length===strides.length&&b.q.every((a,k)=>Array.isArray(a)&&a.length===strides[k]&&a.every(v=>Number.isInteger(v)&&v>=0&&v<232))
+  }
+  function next(b){
+    let best=0;
+    for(let i=1;i<strides.length;i++)if(b.loss[i]<b.loss[best])best=i;
+    const stride=strides[best];
+    return {bit:+(b.q[best][b.total%stride]>=116),stride}
+  }
+  function step(b,x){
+    if(x!==0&&x!==1)throw Error("Expected A or B.");
+    const {bit}=next(b);
+    for(let i=0;i<strides.length;i++){
+      const j=b.total%strides[i],s=b.q[i][j];
+      b.loss[i]=decay*b.loss[i]+(+(s>=116)!==x?1:0);
+      b.q[i][j]=table[2*s+x]
+    }
+    b.correct+=+(bit===x);b.total++;return bit
+  }
+  return {blank,valid,next,step}
+}
 // The same interface runs in WebKit and in the standalone instrument.
 function mount(root,embedded,env){
   const at=id=>root.querySelector("#"+id),set=(id,s)=>{at(id).textContent=s};
@@ -530,10 +569,12 @@ function mount(root,embedded,env){
   const notice=s=>set("status",s);
   const presetNames=["Original","No first","Turned fourth","No fifth","Open","Round","Open"];
   const colors=["#7ee1c5","#ecc383","#bfaeff"];
-  const book=restoreBook(embedded.memory||""),observe=sequence(embedded.inner),w=unpack(embedded.model);
+  const book=restoreBook(embedded.memory||""),table=transitionTable(embedded.inner),observe=sequence(embedded.inner,table),w=unpack(embedded.model);
+  const engine=counterBank(embedded.inner,[3,2,5],.94,table);let ensemble=engine.blank();
   let refs=[null,null],vowels=[null,null];
   try{
     const saved=JSON.parse(embedded.memory),levels=saved.amplitudes;
+    if(saved.version===1&&engine.valid(saved.ensemble)&&saved.ensemble.total<=book.total)ensemble=saved.ensemble;
     if(saved.version===1&&Array.isArray(saved.vowels)&&saved.vowels.length===2){
       vowels=saved.vowels.map(x=>Array.isArray(x)&&x.length===13&&x.every(t=>Number.isFinite(t)&&abs(t)<10)?x:null)
     }
@@ -584,6 +625,9 @@ function mount(root,embedded,env){
     }
     set("baseline",note);
     set("guess","AB"[+(book.q[0]>=116)]);
+    const choice=engine.next(ensemble);
+    set("activeStride","2 · 3 · 5 guess · stride "+choice.stride);
+    set("mixedGuess","AB"[choice.bit]);set("mixedScore",ensemble.correct+" / "+ensemble.total);
     set("score",book.correct+" / "+book.total);set("recent",book.recent||"No taps yet");
     set("saved",env.storage?(hasSaved?(dirty?"Changes in this session. Save again to update.":"Saved here. Erase all removes the saved copy."):"Session only. Save keeps numeric sound features, recent labels and counters on this device."):"Session only. Closing this preview clears the examples.");
     hide("keep",!env.storage);
@@ -618,13 +662,24 @@ function mount(root,embedded,env){
       if(!a||busy||(at("method").value==="vowel"?!a.vowel:!a.ok))return;
       refs[i]=a.ok?a.raw.slice(0,5):null;book.sounds[i]=a.ok?a.vec.slice():null;vowels[i]=a.vowel?a.vowel.slice():null;dirty=true;memory();notice("Sound "+name+" set. Try a fresh reading.")
     };
-    at("key"+name).onclick=()=>{const y=observe(book,i);dirty=true;memory();notice("Guessed "+"AB"[y]+" · "+(i===y?"correct":"observed "+name))}
+    at("key"+name).onclick=()=>{const y=observe(book,i),z=engine.step(ensemble,i);dirty=true;memory();set("comparison","");notice("Observed "+name+". Guesses · "+"AB"[y]+" and "+"AB"[z]+".")}
   }
   function reset(){
+    ensemble=engine.blank();set("comparison","");
     Object.assign(book,{q:[0,0,0],correct:0,total:0,recent:""});dirty=true;notice("")
   }
   at("resetSeq").onclick=()=>{reset();memory()};
-  at("demoSeq").onclick=()=>{reset();for(let i=0;i<36;i++)observe(book,+(i%3===0));memory();notice("B A A repeated 12 times. Continue with B.")}
+  at("demoSeq").onclick=()=>{reset();for(let i=0;i<36;i++){observe(book,+(i%3===0));engine.step(ensemble,+(i%3===0))}memory();notice("B A A repeated 12 times. Continue with B.")}
+  at("runPattern").onclick=()=>{
+    const s=at("pattern").value.toUpperCase().replace(/\s/g,"");
+    if(!/^[AB]{1,36}$/.test(s)){set("comparison","Use 1–36 letters A or B. Previous scores are unchanged.");return}
+    reset();let a=0,b=0;
+    for(let i=0;i<120;i++){
+      const x=+(s[i%s.length]==="B"),y=observe(book,x),z=engine.step(ensemble,x);
+      if(i>=36){a+=+(x===y);b+=+(x===z)}
+    }
+    memory();set("comparison","After the first 36 taps, the three-beat predictor got "+a+"/84. The 2 · 3 · 5 predictor got "+b+"/84. The scores above include all 120 taps.")
+  };
   at("erase").onclick=()=>hide("confirm",false);
   at("stay").onclick=()=>hide("confirm",true);
   at("delete").onclick=async()=>{
@@ -632,15 +687,15 @@ function mount(root,embedded,env){
     at("delete").disabled=true;
     try{
       if(env.storage)await env.store("");
-      Object.assign(book,emptyBook());refs=[null,null];vowels=[null,null];hasSaved=false;dirty=false;
+      Object.assign(book,emptyBook());ensemble=engine.blank();at("pattern").value="";set("comparison","");refs=[null,null];vowels=[null,null];hasSaved=false;dirty=false;
       at("question").value="";hide("confirm",true);at("preset").value="0";example();notice("Examples, labels and saved memory erased.")
     }catch{notice("Could not clear storage. Please try again.")}
     finally{at("delete").disabled=false}
   };
   at("keep").onclick=async()=>{
-    const str=JSON.stringify({...book,amplitudes:refs,vowels});
+    const str=JSON.stringify({...book,amplitudes:refs,vowels,ensemble});
     at("keep").disabled=true;
-    try{await env.store(str);hasSaved=true;dirty=str!==JSON.stringify({...book,amplitudes:refs,vowels});memory();notice("Numeric memory saved here.")}
+    try{await env.store(str);hasSaved=true;dirty=str!==JSON.stringify({...book,amplitudes:refs,vowels,ensemble});memory();notice("Numeric memory saved here.")}
     catch{notice("Storage unavailable. This session still works.")}
     finally{at("keep").disabled=false}
   };
